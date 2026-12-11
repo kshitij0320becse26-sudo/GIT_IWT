@@ -1,0 +1,3517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Friendship Galaxy 3D</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Realistic 3D Glassmorphic Spatial Boxes — Subtle Visible Border & Lower Opacity */
+    .spatial-box {
+      position: relative;
+      overflow: hidden;
+      opacity: 0.64;
+      background-color: rgba(8, 14, 30, 0.42);
+      background-image:
+        radial-gradient(130% 110% at var(--sheen-x, 15%) var(--sheen-y, 0%), rgba(125, 211, 252, 0.10) 0%, rgba(168, 85, 247, 0.06) 45%, transparent 78%),
+        radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 14% 85%, rgba(168, 85, 247, 0.07) 0%, transparent 48%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%237dd3fc' stroke-opacity='0.10'%3E%3Ccircle cx='80' cy='80' r='66' stroke-dasharray='3 4'/%3E%3Ccircle cx='80' cy='80' r='42' stroke-opacity='0.06'/%3E%3Cellipse cx='80' cy='80' rx='74' ry='22' transform='rotate(-22 80 80)' stroke-opacity='0.08'/%3E%3Cpath d='M0 80h160M80 0v160' stroke-opacity='0.04'/%3E%3C/g%3E%3Cg fill='%23e0f2fe' fill-opacity='0.18'%3E%3Ccircle cx='20' cy='28' r='1.2'/%3E%3Ccircle cx='138' cy='40' r='1.4'/%3E%3Ccircle cx='56' cy='128' r='1.0'/%3E%3Ccircle cx='122' cy='138' r='1.3'/%3E%3Ccircle cx='102' cy='20' r='0.9'/%3E%3Ccircle cx='34' cy='96' r='1.1'/%3E%3C/g%3E%3C/svg%3E"),
+        repeating-linear-gradient(45deg, rgba(125, 211, 252, 0.018) 0px, rgba(125, 211, 252, 0.018) 1px, transparent 1px, transparent 12px),
+        linear-gradient(160deg, rgba(16, 25, 48, 0.44) 0%, rgba(6, 10, 22, 0.56) 100%);
+      background-size: cover, cover, cover, 160px 160px, 16px 16px, cover;
+      backdrop-filter: blur(14px) saturate(145%);
+      -webkit-backdrop-filter: blur(14px) saturate(145%);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      outline: 1px solid rgba(168, 85, 247, 0.12);
+      outline-offset: 1px;
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.72),
+        0 4px 0 rgba(7, 12, 26, 0.78),
+        0 6px 12px rgba(56, 189, 248, 0.12),
+        inset 0 1px 1px rgba(186, 230, 253, 0.16),
+        inset 0 0 12px rgba(56, 189, 248, 0.06);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition:
+        opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.32s ease,
+        backdrop-filter 0.32s ease,
+        box-shadow 0.32s ease,
+        border-color 0.32s ease;
+    }
+
+    /* Chromatic Edge Specular Frame */
+    .spatial-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(186, 230, 253, 0.32), rgba(168, 85, 247, 0.18), rgba(56, 189, 248, 0.28), rgba(186, 230, 253, 0.14));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity 0.35s ease;
+      opacity: 0.55;
+    }
+
+    /* Sci-Fi 3D Corner Reticle Brackets on Spatial Cards */
+    .spatial-box::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: inherit;
+      background:
+        linear-gradient(to right, rgba(125, 211, 252, 0.36) 10px, transparent 10px) 0 0 / 100% 1px no-repeat,
+        linear-gradient(to bottom, rgba(125, 211, 252, 0.36) 10px, transparent 10px) 0 0 / 1px 100% no-repeat,
+        linear-gradient(to left, rgba(125, 211, 252, 0.36) 10px, transparent 10px) 100% 100% / 100% 1px no-repeat,
+        linear-gradient(to top, rgba(125, 211, 252, 0.36) 10px, transparent 10px) 100% 100% / 1px 100% no-repeat;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity 0.35s ease, inset 0.35s ease;
+    }
+
+    /* Subtle Holographic Grid Overlay inside Boxes */
+    .holo-grid-bg {
+      background-blend-mode: screen, normal, normal, screen, normal, normal;
+    }
+
+    /* Dramatic, Unmistakable Hover Elevation & Opacity Shift */
+    .spatial-box:hover {
+      opacity: 0.94;
+      background-color: rgba(13, 21, 44, 0.78);
+      background-image:
+        radial-gradient(140% 120% at var(--sheen-x, 30%) var(--sheen-y, 15%), rgba(56, 189, 248, 0.14) 0%, rgba(168, 85, 247, 0.09) 48%, transparent 82%),
+        radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 14% 85%, rgba(168, 85, 247, 0.11) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23bae6fd' stroke-opacity='0.16'%3E%3Ccircle cx='80' cy='80' r='66' stroke-dasharray='3 4'/%3E%3Ccircle cx='80' cy='80' r='42' stroke-opacity='0.11'/%3E%3Cellipse cx='80' cy='80' rx='74' ry='22' transform='rotate(-22 80 80)' stroke-opacity='0.14'/%3E%3Cpath d='M0 80h160M80 0v160' stroke-opacity='0.06'/%3E%3C/g%3E%3Cg fill='%23bae6fd' fill-opacity='0.28'%3E%3Ccircle cx='20' cy='28' r='1.3'/%3E%3Ccircle cx='138' cy='40' r='1.5'/%3E%3Ccircle cx='56' cy='128' r='1.1'/%3E%3Ccircle cx='122' cy='138' r='1.4'/%3E%3Ccircle cx='102' cy='20' r='1.0'/%3E%3Ccircle cx='34' cy='96' r='1.2'/%3E%3C/g%3E%3C/svg%3E"),
+        repeating-linear-gradient(45deg, rgba(125, 211, 252, 0.03) 0px, rgba(125, 211, 252, 0.03) 1px, transparent 1px, transparent 12px),
+        linear-gradient(155deg, rgba(20, 32, 64, 0.78) 0%, rgba(8, 13, 28, 0.86) 100%);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border-color: rgba(125, 211, 252, 0.52);
+      outline-color: rgba(192, 132, 252, 0.28);
+      box-shadow:
+        0 28px 66px rgba(0, 0, 0, 0.88),
+        0 7px 0 rgba(9, 16, 34, 0.88),
+        0 10px 22px rgba(56, 189, 248, 0.22),
+        0 0 30px rgba(56, 189, 248, 0.16),
+        inset 0 1px 1.5px rgba(186, 230, 253, 0.22),
+        inset 0 0 16px rgba(56, 189, 248, 0.10);
+    }
+
+    .spatial-box:hover::before {
+      opacity: 0.85;
+      background: linear-gradient(135deg, rgba(186, 230, 253, 0.55), rgba(192, 132, 252, 0.35), rgba(56, 189, 248, 0.5), rgba(186, 230, 253, 0.24));
+    }
+
+    .spatial-box:hover::after {
+      opacity: 0.72;
+      inset: 3px;
+    }
+
+    /* Inner Tactile 3D Extruded Controls — Subtle Border & Lighter Translucent Glass */
+    .tactile-item {
+      position: relative;
+      overflow: hidden;
+      opacity: 0.78;
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: rgba(15, 24, 46, 0.46);
+      background-image:
+        radial-gradient(circle at 90% 50%, rgba(56, 189, 248, 0.08) 0%, transparent 55%),
+        repeating-linear-gradient(90deg, rgba(125, 211, 252, 0.02) 0px, rgba(125, 211, 252, 0.02) 1px, transparent 1px, transparent 10px),
+        linear-gradient(180deg, rgba(26, 38, 68, 0.48) 0%, rgba(11, 18, 36, 0.62) 100%);
+      border: 1px solid rgba(125, 211, 252, 0.20);
+      box-shadow:
+        0 3px 0 rgba(6, 10, 22, 0.72),
+        0 6px 12px rgba(0, 0, 0, 0.42),
+        inset 0 1px 1px rgba(186, 230, 253, 0.15);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Slow Graceful Specular Shine Sweep */
+    .tactile-item::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 20%, rgba(224, 242, 254, 0.18) 50%, transparent 80%);
+      transform: skewX(-20deg);
+      transition: left 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .tactile-item:hover::after {
+      left: 155%;
+    }
+
+    .tactile-item:hover {
+      opacity: 0.98;
+      background: linear-gradient(180deg, rgba(46, 68, 118, 0.76) 0%, rgba(18, 30, 58, 0.85) 100%);
+      border-color: rgba(186, 230, 253, 0.52);
+      transform: translateY(-2px) translateZ(8px);
+      box-shadow:
+        0 5px 0 rgba(8, 15, 32, 0.82),
+        0 10px 22px rgba(0, 0, 0, 0.65),
+        0 0 18px rgba(56, 189, 248, 0.28),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.32);
+    }
+
+    .tactile-item:active {
+      transform: translateY(1px) translateZ(2px);
+      box-shadow:
+        0 2px 0 rgba(6, 10, 22, 0.95),
+        0 4px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .tactile-item.active-mode {
+      opacity: 1;
+      border-color: #38bdf8;
+      background: linear-gradient(180deg, rgba(14, 116, 144, 0.75) 0%, rgba(15, 23, 42, 0.94) 100%);
+      box-shadow:
+        0 4px 0 rgba(6, 10, 22, 0.9),
+        0 0 22px rgba(56, 189, 248, 0.55),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #020308;
+      font-family: 'Space Grotesk', sans-serif;
+      color: #f8fafc;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Distinct Typography per UI Block */
+    .font-block-header {
+      font-family: 'Cinzel', serif;
+    }
+    .font-block-telemetry {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .font-block-groups {
+      font-family: 'Syne', sans-serif;
+    }
+    .font-block-profile {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-block-hub {
+      font-family: 'Exo 2', sans-serif;
+    }
+    .font-block-action {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    #galaxy-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #galaxy-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* SVG Tether Overlay */
+    #tether-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    /* 3D Projected Cluster Labels — Positioned Over Each Respective Cluster */
+    .cluster-label-3d {
+      position: fixed;
+      transform: translate(-50%, -100%);
+      pointer-events: none;
+      z-index: 9;
+      text-align: center;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(8, 14, 30, 0.52);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: opacity 0.35s ease;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96), 0 0 22px rgba(56, 189, 248, 0.72);
+    }
+
+    .cluster-label-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e0f2fe;
+      line-height: 1.2;
+    }
+
+    .cluster-label-sub {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: rgba(186, 230, 253, 0.85);
+      margin-top: 1px;
+    }
+
+    /* Header & Section Typography Upgrades */
+    .title-orbitron {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.14em;
+      background: linear-gradient(180deg, #ffffff 12%, #e0f2fe 52%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 18px rgba(56, 189, 248, 0.65));
+    }
+
+    .font-rajdhani {
+      font-family: 'Syne', sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    /* Glowing Toggle Switch */
+    .cosmic-toggle {
+      width: 38px;
+      height: 20px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
+    }
+
+    .cosmic-toggle.on {
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      border-color: #bae6fd;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.65), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+    }
+
+    .cosmic-toggle-knob {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    }
+
+    .cosmic-toggle.on .cosmic-toggle-knob {
+      transform: translateX(18px);
+      background: #ffffff;
+      box-shadow: 0 0 10px #ffffff;
+    }
+
+    /* Spinning Mini Header Planet */
+    @keyframes ringFloat {
+      0%, 100% { transform: translateY(0px) rotate(-14deg); }
+      50% { transform: translateY(-3px) rotate(-10deg); }
+    }
+
+    .header-planet-badge {
+      animation: ringFloat 7.5s ease-in-out infinite;
+      filter: drop-shadow(0 4px 12px rgba(56, 189, 248, 0.65));
+    }
+
+    /* Slow Serene Star Sparkle Pulse */
+    @keyframes gentleSparkle {
+      0%, 100% { opacity: 0.72; transform: scale(0.95); filter: drop-shadow(0 0 4px rgba(125, 211, 252, 0.4)); }
+      50% { opacity: 1; transform: scale(1.1); filter: drop-shadow(0 0 10px rgba(186, 230, 253, 0.85)); }
+    }
+
+    .star-sparkle {
+      display: inline-block;
+      animation: gentleSparkle 5.2s ease-in-out infinite;
+    }
+
+    @keyframes slowPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.92); }
+    }
+
+    .slow-pulse {
+      animation: slowPulse 4.2s ease-in-out infinite;
+    }
+
+    /* Chamfered Bottom-Right Sci-Fi Button */
+    .chamfer-btn {
+      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+      background: linear-gradient(180deg, rgba(51, 65, 95, 0.8) 0%, rgba(24, 32, 52, 0.92) 100%);
+      transition: all 0.25s ease;
+    }
+
+    .chamfer-btn:hover {
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.35) 0%, rgba(30, 41, 69, 0.95) 100%);
+    }
+
+    /* Custom Scrollbar for Lists */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.4);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.4);
+      border-radius: 999px;
+    }
+
+    /* Hide UI Mode for Wallpaper Export */
+    body.wallpaper-mode .hud-layer {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transition: opacity 0.25s ease;
+    }
+
+    .hud-layer {
+      transition: opacity 0.35s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- WebGL 3D Universe Canvas -->
+  <canvas id="galaxy-canvas"></canvas>
+
+  <!-- Dynamic SVG Tether Line connecting Selected Planet to Profile Card -->
+  <svg id="tether-layer" class="hud-layer">
+    <defs>
+      <linearGradient id="tetherGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95" />
+        <stop offset="50%" stop-color="#a855f7" stop-opacity="0.7" />
+        <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.9" />
+      </linearGradient>
+      <filter id="glowFilter" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="3" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+    <path id="profile-tether-path" d="" fill="none" stroke="url(#tetherGrad)" stroke-width="1.6" stroke-dasharray="4 3" filter="url(#glowFilter)" opacity="0" />
+    <circle id="profile-tether-dot" cx="0" cy="0" r="4" fill="#7dd3fc" filter="url(#glowFilter)" opacity="0" />
+  </svg>
+
+  <!-- Projected 3D Constellation Cluster Labels -->
+  <div id="cluster-labels-container" class="hud-layer"></div>
+
+  <!-- HUD OVERLAY LAYER -->
+  <div class="hud-layer fixed inset-0 pointer-events-none z-20 flex flex-col justify-between p-3 sm:p-5">
+
+    <!-- TOP BAR -->
+    <div class="w-full flex items-start justify-between gap-2 relative">
+
+      <!-- Top-Left Menu Button -->
+      <div class="pointer-events-auto flex items-center gap-2">
+        <button id="btn-menu" title="Toggle HUD Compact Mode" class="spatial-box w-9 h-9 rounded-lg flex items-center justify-center text-sky-200 hover:text-white cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Top-Center Main Header Plaque -->
+      <div class="pointer-events-auto flex flex-col items-center mx-auto">
+        <div id="header-plaque" class="spatial-box font-block-header holo-grid-bg tilt-card relative px-6 sm:px-10 pt-3.5 pb-3 rounded-2xl text-center" style="overflow: visible;">
+          <!-- Floating 3D Mini Ringed Planet Crown -->
+          <div class="header-planet-badge absolute -top-5 left-1/2 -translate-x-1/2 w-12 h-8 flex items-center justify-center pointer-events-none">
+            <svg viewBox="0 0 64 40" class="w-12 h-8 overflow-visible">
+              <defs>
+                <radialGradient id="miniPlanetGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#e0f2fe" />
+                  <stop offset="45%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#1e1b4b" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="32" cy="21" rx="27" ry="6.5" fill="none" stroke="rgba(186,230,253,0.45)" stroke-width="2" />
+              <circle cx="32" cy="20" r="10.5" fill="url(#miniPlanetGrad)" />
+              <path d="M 6 22 Q 32 30 58 20" fill="none" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <h1 id="galaxy-main-title" class="title-orbitron text-xl sm:text-2xl md:text-[28px] font-extrabold tracking-wider uppercase">
+            FRIENDSHIP GALAXY
+          </h1>
+
+          <div class="font-rajdhani flex items-center justify-center gap-2 mt-0.5 text-sm sm:text-base text-sky-100 font-semibold tracking-wider uppercase">
+            <span class="inline-block w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-indigo-500 via-sky-300 to-white shadow-[0_0_8px_#38bdf8] relative">
+              <span class="absolute -inset-x-1 top-1/2 -translate-y-1/2 h-[1.5px] bg-sky-200/80 -rotate-12 rounded-full"></span>
+            </span>
+            <span>System Status</span>
+            <span class="inline-block w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-purple-500 via-sky-300 to-white shadow-[0_0_8px_#a855f7] relative">
+              <span class="absolute -inset-x-1 top-1/2 -translate-y-1/2 h-[1.5px] bg-sky-200/80 -rotate-12 rounded-full"></span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Attached Lower Telemetry Pill -->
+        <div class="spatial-box font-block-telemetry -mt-1.5 px-5 sm:px-7 py-1.5 rounded-full flex items-center gap-3 sm:gap-5 text-xs sm:text-[12px] shadow-lg">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] slow-pulse"></span>
+            <span class="text-slate-300 font-medium">Node Sync:</span>
+            <span class="text-emerald-300 font-bold tracking-wider uppercase text-xs">Active</span>
+          </div>
+          <span class="text-slate-600">|</span>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-gradient-to-br from-sky-300 to-indigo-600 inline-block shadow-[0_0_6px_#38bdf8]"></span>
+            <span class="text-slate-300 font-medium">User Count:</span>
+            <span id="user-count-display" class="text-sky-300 font-bold tabular-nums text-xs tracking-wide">152,431</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top-Right Action Cluster -->
+      <div class="pointer-events-auto flex flex-col items-end gap-2">
+        <div class="flex items-center gap-1.5">
+          <!-- Reset / Auto-Frame Constellation -->
+          <button id="btn-reset-view" title="Center Galaxy View" class="spatial-box w-9 h-9 rounded-lg flex items-center justify-center text-sky-200 hover:text-white cursor-pointer">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="5" cy="6" r="2" fill="currentColor" />
+              <circle cx="19" cy="7" r="2" fill="currentColor" />
+              <circle cx="12" cy="18" r="2" fill="currentColor" />
+              <path d="M7 6.5L17 7M18 9L13 16M10.5 16L6 8" stroke-dasharray="2 2" />
+            </svg>
+          </button>
+
+          <!-- Notifications -->
+          <button id="btn-notifications" title="Orbital Activity Alerts" class="spatial-box relative w-9 h-9 rounded-lg flex items-center justify-center text-sky-200 hover:text-white cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+            <span class="absolute top-1.5 right-2 w-1.5 h-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]"></span>
+          </button>
+
+          <!-- User Profile -->
+          <button id="btn-my-orbit" title="Your Cosmic Profile" class="spatial-box w-9 h-9 rounded-lg flex items-center justify-center text-sky-200 hover:text-white cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Elevated Add Friends + Button -->
+        <button id="btn-open-add-friend" class="spatial-box tactile-item px-3 py-1.5 rounded-lg flex items-center gap-1.5 text-xs font-medium text-white cursor-pointer">
+          <span>Add Friends</span>
+          <span class="text-sky-300 font-bold text-sm leading-none">+</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MIDDLE SECTION: Left Group Sidebar & Floating Spatial Profile Card -->
+    <div class="w-full flex-1 flex items-center justify-between relative my-2">
+
+      <!-- Left Sidebar: Constellation Groups Box -->
+      <div id="left-groups-panel" class="pointer-events-auto spatial-box font-block-groups holo-grid-bg tilt-card w-48 sm:w-52 rounded-xl p-2.5 flex flex-col gap-2 self-start mt-1">
+        <div id="group-list-container" class="flex flex-col gap-1.5">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <button id="btn-open-add-group" class="tactile-item w-full py-1.5 px-2.5 rounded-lg flex items-center justify-center gap-1.5 text-xs font-medium text-sky-100 cursor-pointer mt-0.5">
+          <span class="text-sky-300 font-bold text-sm leading-none">+</span>
+          <span>Add Group</span>
+        </button>
+      </div>
+
+      <!-- Contextual Spatial User Profile Card (Tethered to Selected 3D Planet) -->
+      <div id="profile-popover-card" class="pointer-events-auto spatial-box font-block-profile holo-grid-bg tilt-card w-56 sm:w-64 rounded-xl p-3.5 mr-1 sm:mr-4 transition-all duration-300">
+        <button id="btn-close-profile" title="Close Profile" class="absolute top-2.5 right-2.5 w-6 h-6 rounded-lg bg-slate-800/70 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-xs cursor-pointer">
+          ✕
+        </button>
+
+        <!-- Avatar & Header -->
+        <div class="flex items-center gap-3 pb-3 border-b border-sky-400/20">
+          <div class="relative w-12 h-12 rounded-full p-0.5 bg-gradient-to-tr from-sky-400 via-purple-400 to-emerald-300 shadow-[0_0_16px_rgba(56,189,248,0.5)] shrink-0">
+            <img id="profile-avatar-img" src="" alt="Friend Avatar" class="w-full h-full rounded-full object-cover bg-slate-900" />
+            <span id="profile-online-dot" class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-slate-950 shadow-[0_0_8px_#34d399]"></span>
+          </div>
+          <div class="min-w-0">
+            <div class="text-[11px] text-sky-300 font-semibold uppercase tracking-widest">User Profile</div>
+            <div id="profile-name" class="text-xl font-bold text-white truncate leading-tight">Maya</div>
+            <div id="profile-connection" class="text-[11px] text-sky-300/90 flex items-center gap-1 truncate">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-300 inline-block"></span>
+              <span>Connected via college</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bulleted Orbital Telemetry -->
+        <div class="mt-3 space-y-2.5 text-xs">
+          <div>
+            <div class="text-[12px] tracking-wider uppercase text-sky-100 font-bold flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-300 shadow-[0_0_6px_#38bdf8]"></span>
+              <span>Orbital Path</span>
+            </div>
+            <div id="profile-orbital-path" class="text-slate-200 pl-3 mt-0.5">University 2022</div>
+          </div>
+
+          <div>
+            <div class="text-[12px] tracking-wider uppercase text-sky-100 font-bold flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-300 shadow-[0_0_6px_#38bdf8]"></span>
+              <span>Shared Missions</span>
+            </div>
+            <div id="profile-missions" class="text-slate-200 pl-3 mt-0.5">3 Collaboration Projects</div>
+          </div>
+
+          <div>
+            <div class="text-[12px] tracking-wider uppercase text-sky-100 font-bold flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-300 shadow-[0_0_6px_#38bdf8]"></span>
+              <span>Mutual Interests</span>
+            </div>
+            <div id="profile-interests" class="text-slate-200 pl-3 mt-0.5 leading-relaxed">Deep Space AI, Quantum Computing, Star Trek</div>
+          </div>
+
+          <div>
+            <div class="text-[12px] tracking-wider uppercase text-sky-100 font-bold flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-300 shadow-[0_0_6px_#38bdf8]"></span>
+              <span>Status</span>
+            </div>
+            <div class="text-slate-200 pl-3 mt-0.5">
+              <span id="profile-status-text" class="text-emerald-300 font-semibold">Online</span><br />
+              <span id="profile-orbit-loc" class="text-slate-300">Current Orbit: Earth</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM BAR: Control Hub & Name Constellation -->
+    <div class="w-full flex flex-wrap items-end justify-between gap-2.5">
+
+      <!-- Bottom-Left: Control Hub -->
+      <div id="control-hub-panel" class="pointer-events-auto spatial-box font-block-hub holo-grid-bg tilt-card w-52 sm:w-56 rounded-xl p-2.5">
+        <div class="text-xs font-bold uppercase text-white tracking-wider mb-2 flex items-center justify-between">
+          <span>Control Hub</span>
+          <span id="nav-mode-badge" class="text-[9px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/25">Orbit Mode</span>
+        </div>
+
+        <!-- Expandable Inline Search Bar -->
+        <div id="search-drawer" class="hidden mb-1.5">
+          <div class="relative">
+            <input id="friend-search-input" type="text" placeholder="Type friend name..." class="w-full bg-slate-950/70 border border-sky-400/30 rounded-lg px-2.5 py-1 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-sky-300" />
+            <div id="search-results-dropdown" class="mt-1 max-h-28 overflow-y-auto rounded-lg bg-slate-900/90 border border-slate-700/70 hidden"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <!-- Search Friends -->
+          <button id="btn-hub-search" class="tactile-item w-full px-2.5 py-1.5 rounded-lg flex items-center justify-between text-[11px] font-medium text-slate-100 cursor-pointer">
+            <span class="flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7" />
+                <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+              </svg>
+              <span>Search Friends</span>
+            </span>
+            <span class="star-sparkle text-sky-200 text-xs">✦</span>
+          </button>
+
+          <!-- Zoom In / Out -->
+          <div class="tactile-item w-full px-2.5 py-1 rounded-lg flex items-center justify-between text-[11px] font-medium text-slate-100">
+            <span class="flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7" />
+                <path stroke-linecap="round" d="M20 20l-3.5-3.5M11 8v6M8 11h6" />
+              </svg>
+              <span>Zoom in/Out</span>
+            </span>
+            <div class="flex items-center gap-1">
+              <button id="btn-zoom-in" title="Zoom In" class="w-5 h-5 rounded bg-slate-800/80 hover:bg-sky-500/30 border border-sky-400/25 text-sky-200 flex items-center justify-center font-bold cursor-pointer">+</button>
+              <button id="btn-zoom-out" title="Zoom Out" class="w-5 h-5 rounded bg-slate-800/80 hover:bg-sky-500/30 border border-sky-400/25 text-sky-200 flex items-center justify-center font-bold cursor-pointer">−</button>
+              <span class="star-sparkle text-sky-200 text-xs ml-0.5">✦</span>
+            </div>
+          </div>
+
+          <!-- Pan Toggle -->
+          <button id="btn-hub-pan" class="tactile-item w-full px-2.5 py-1.5 rounded-lg flex items-center justify-between text-[11px] font-medium text-slate-100 cursor-pointer">
+            <span class="flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5" />
+              </svg>
+              <span>Pan</span>
+            </span>
+            <span class="star-sparkle text-sky-200 text-xs">✦</span>
+          </button>
+
+          <!-- Export Wallpaper -->
+          <button id="btn-hub-export" class="tactile-item w-full px-2.5 py-1.5 rounded-lg flex items-center justify-between text-[11px] font-medium text-slate-100 cursor-pointer">
+            <span class="flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12M8 8l4-4 4 4" />
+              </svg>
+              <span>Export Wallpaper</span>
+            </span>
+            <span class="star-sparkle text-sky-200 text-xs">✦</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom-Right: Name Constellation Action Card -->
+      <div class="pointer-events-auto spatial-box font-block-action tilt-card p-1.5 rounded-xl">
+        <button id="btn-name-constellation" class="chamfer-btn px-4 py-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sky-100 border border-sky-300/25 cursor-pointer shadow-inner">
+          <span>Name Constellation</span>
+          <span class="star-sparkle text-sky-300 text-sm">✦</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="cosmic-toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div class="spatial-box px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium text-sky-100 flex items-center gap-2 shadow-2xl">
+      <span class="text-sky-300">✦</span>
+      <span id="cosmic-toast-msg">Constellation updated</span>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD FRIEND -->
+  <div id="modal-add-friend" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-4">
+    <div class="spatial-box w-full max-w-md rounded-2xl p-6 text-slate-100">
+      <div class="flex items-center justify-between pb-3 border-b border-sky-400/20">
+        <h3 class="title-orbitron text-base font-bold text-white">LAUNCH NEW FRIEND NODE</h3>
+        <button data-close-modal="modal-add-friend" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <form id="form-add-friend" class="mt-4 space-y-3 text-xs sm:text-sm">
+        <div>
+          <label class="block text-sky-200 mb-1">Friend Name</label>
+          <input id="input-friend-name" type="text" required placeholder="e.g., Nova Chen" class="w-full bg-slate-900/80 border border-sky-400/30 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-sky-300" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sky-200 mb-1">Constellation Group</label>
+            <select id="input-friend-group" class="w-full bg-slate-900/80 border border-sky-400/30 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-sky-300">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+          <div>
+            <label class="block text-sky-200 mb-1">Planetary Rings</label>
+            <select id="input-friend-rings" class="w-full bg-slate-900/80 border border-sky-400/30 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-sky-300">
+              <option value="true">Ringed Gas Giant</option>
+              <option value="false">Orbital Star Node</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sky-200 mb-1">Orbital Path</label>
+          <input id="input-friend-path" type="text" placeholder="e.g., MIT Robotics 2024" value="Space Academy 2025" class="w-full bg-slate-900/80 border border-sky-400/30 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-sky-300" />
+        </div>
+
+        <div>
+          <label class="block text-sky-200 mb-1">Mutual Interests</label>
+          <input id="input-friend-interests" type="text" placeholder="Astrophysics, Synthwave, Design" value="Astrophysics, AI Art, Stargazing" class="w-full bg-slate-900/80 border border-sky-400/30 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-sky-300" />
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" data-close-modal="modal-add-friend" class="px-4 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 cursor-pointer">Cancel</button>
+          <button type="submit" class="tactile-item px-5 py-2 rounded-xl font-semibold text-sky-200 border-sky-400/50 cursor-pointer">Spawn Planet ✦</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD GROUP -->
+  <div id="modal-add-group" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-4">
+    <div class="spatial-box w-full max-w-sm rounded-2xl p-6 text-slate-100">
+      <div class="flex items-center justify-between pb-3 border-b border-sky-400/20">
+        <h3 class="title-orbitron text-base font-bold text-white">NEW CONSTELLATION</h3>
+        <button data-close-modal="modal-add-group" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <form id="form-add-group" class="mt-4 space-y-3 text-xs sm:text-sm">
+        <div>
+          <label class="block text-sky-200 mb-1">Group Name</label>
+          <input id="input-group-name" type="text" required placeholder="e.g., Gaming Squad" class="w-full bg-slate-900/80 border border-sky-400/30 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-sky-300" />
+        </div>
+        <div>
+          <label class="block text-sky-200 mb-1">Nebula Aura Color</label>
+          <select id="input-group-color" class="w-full bg-slate-900/80 border border-sky-400/30 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-sky-300">
+            <option value="#38bdf8">Cosmic Cyan</option>
+            <option value="#a855f7">Nebula Violet</option>
+            <option value="#34d399">Emerald Aurora</option>
+            <option value="#f59e0b">Solar Gold</option>
+            <option value="#f472b6">Supernova Rose</option>
+          </select>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" data-close-modal="modal-add-group" class="px-4 py-2 rounded-xl bg-slate-800/80 text-slate-300 cursor-pointer">Cancel</button>
+          <button type="submit" class="tactile-item px-5 py-2 rounded-xl font-semibold text-sky-200 cursor-pointer">Create Cluster ✦</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: RENAME CONSTELLATION -->
+  <div id="modal-rename-galaxy" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-4">
+    <div class="spatial-box w-full max-w-sm rounded-2xl p-6 text-slate-100">
+      <div class="flex items-center justify-between pb-3 border-b border-sky-400/20">
+        <h3 class="title-orbitron text-base font-bold text-white">NAME CONSTELLATION</h3>
+        <button data-close-modal="modal-rename-galaxy" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <form id="form-rename-galaxy" class="mt-4 space-y-3 text-xs sm:text-sm">
+        <div>
+          <label class="block text-sky-200 mb-1">Galaxy / Constellation Title</label>
+          <input id="input-galaxy-title" type="text" required maxlength="28" value="FRIENDSHIP GALAXY" class="w-full bg-slate-900/80 border border-sky-400/30 rounded-xl px-3 py-2 text-white uppercase tracking-wider focus:outline-none focus:border-sky-300" />
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" data-close-modal="modal-rename-galaxy" class="px-4 py-2 rounded-xl bg-slate-800/80 text-slate-300 cursor-pointer">Cancel</button>
+          <button type="submit" class="tactile-item px-5 py-2 rounded-xl font-semibold text-sky-200 cursor-pointer">Save Title ✦</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Three.js & OrbitControls via Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // =========================================================================
+    // 1. PROCEDURAL AVATAR GENERATOR & GALAXY STATE
+    // =========================================================================
+    function generateStylizedAvatarDataURL(name, primaryHex, secondaryHex, seed = 1) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+
+      const bgGrad = ctx.createRadialGradient(90, 75, 16, 128, 128, 128);
+      bgGrad.addColorStop(0, primaryHex);
+      bgGrad.addColorStop(0.55, secondaryHex);
+      bgGrad.addColorStop(1, '#060918');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 256, 256);
+
+      // Subtle orbital ring motif behind portrait
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(128, 134, 96, 34, (seed % 2 === 0 ? -0.35 : 0.35), 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Stylized cosmic explorer silhouette
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.92)';
+      ctx.beginPath();
+      ctx.arc(128, 102, 34, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.ellipse(128, 192, 58, 44, 0, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      // Crisp Initial Badge
+      const initials = (name || 'U')
+        .split(/\s+/)
+        .map((w) => w[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase();
+      ctx.fillStyle = secondaryHex;
+      ctx.font = '700 26px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(initials, 128, 104);
+
+      return c.toDataURL('image/png');
+    }
+
+    const state = {
+      galaxyTitle: 'FRIENDSHIP GALAXY',
+      userCount: 152431,
+      selectedFriendId: 'maya',
+      focusedGroupId: null,
+      panMode: false,
+      groups: [
+        {
+          id: 'school',
+          name: 'School',
+          clusterTitle: 'School Orbit',
+          subLabel: 'Early starlight crew',
+          icon: 'cap',
+          color: '#f59e0b',
+          active: true,
+          center: new THREE.Vector3(-23, 15, -3)
+        },
+        {
+          id: 'college',
+          name: 'College',
+          clusterTitle: 'College Friends',
+          subLabel: 'Add people in groups.',
+          icon: 'mortarboard',
+          color: '#a855f7',
+          active: true,
+          center: new THREE.Vector3(11, 14, 0)
+        },
+        {
+          id: 'hometown',
+          name: 'Hometown',
+          clusterTitle: 'Hometown Group',
+          subLabel: 'Core gravity cluster',
+          icon: 'pin',
+          color: '#38bdf8',
+          active: true,
+          center: new THREE.Vector3(-4, -14, 1.5)
+        }
+      ],
+      starVertices: [
+        { id: 'sv_c1', groupId: 'college', pos: new THREE.Vector3(6.5, 17.5, -0.5), size: 1.2 },
+        { id: 'sv_c2', groupId: 'college', pos: new THREE.Vector3(13.5, 15.2, 0.4), size: 1.45 },
+        { id: 'sv_c3', groupId: 'college', pos: new THREE.Vector3(10.2, 11.2, 0.2), size: 1.15 },
+        { id: 'sv_c4', groupId: 'college', pos: new THREE.Vector3(17.5, 12.8, -0.6), size: 1.1 },
+
+        { id: 'sv_h1', groupId: 'hometown', pos: new THREE.Vector3(-12.5, -10.5, 0.5), size: 1.35 },
+        { id: 'sv_h2', groupId: 'hometown', pos: new THREE.Vector3(-9.8, -15.2, 1.0), size: 1.4 },
+        { id: 'sv_h3', groupId: 'hometown', pos: new THREE.Vector3(-2.5, -17.2, 0.8), size: 1.1 },
+        { id: 'sv_h4', groupId: 'hometown', pos: new THREE.Vector3(5.8, -17.8, 0.2), size: 1.35 },
+
+        { id: 'sv_s1', groupId: 'school', pos: new THREE.Vector3(-23.5, 16.2, -2.5), size: 1.25 }
+      ],
+      friends: [
+        {
+          id: 'maya',
+          name: 'Maya',
+          groupId: 'college',
+          connection: 'Connected via college',
+          orbitalPath: 'University 2022',
+          sharedMissions: '3 Collaboration Projects',
+          interests: 'Deep Space AI, Quantum Computing, Star Trek',
+          status: 'Online',
+          orbitLocation: 'Current Orbit: Earth',
+          hasRings: true,
+          ringColor: '#38bdf8',
+          glowColor: '#38bdf8',
+          styleIdx: 0,
+          pos: new THREE.Vector3(12.2, 7.8, 1.4),
+          avatarUrl: generateStylizedAvatarDataURL('Maya', '#38bdf8', '#1e1b4b', 1)
+        },
+        {
+          id: 'liam',
+          name: 'Liam',
+          groupId: 'college',
+          connection: 'Connected via college',
+          orbitalPath: 'Astrophysics Lab 2023',
+          sharedMissions: '5 Orbital Hackathons',
+          interests: 'Exoplanets, Orbital Mechanics, Synthwave',
+          status: 'Online',
+          orbitLocation: 'Current Orbit: Lunar Gateway',
+          hasRings: true,
+          ringColor: '#a855f7',
+          glowColor: '#a855f7',
+          styleIdx: 3,
+          pos: new THREE.Vector3(2.8, 16.4, 0.2),
+          avatarUrl: generateStylizedAvatarDataURL('Liam', '#a855f7', '#311042', 2)
+        },
+        {
+          id: 'aria',
+          name: 'Aria',
+          groupId: 'college',
+          connection: 'Connected via college',
+          orbitalPath: 'Computer Science 2022',
+          sharedMissions: '2 Neural Net Missions',
+          interests: 'Generative Shaders, Robotics, Sci-Fi Cinema',
+          status: 'Online',
+          orbitLocation: 'Current Orbit: Earth',
+          hasRings: true,
+          ringColor: '#38bdf8',
+          glowColor: '#2dd4bf',
+          styleIdx: 6,
+          pos: new THREE.Vector3(16.6, 17.2, -0.4),
+          avatarUrl: generateStylizedAvatarDataURL('Aria', '#2dd4bf', '#0f2942', 3)
+        },
+        {
+          id: 'noah',
+          name: 'Noah',
+          groupId: 'college',
+          connection: 'Connected via college',
+          orbitalPath: 'Engineering Cohort 2022',
+          sharedMissions: '4 CubeSat Telemetry Runs',
+          interests: 'Satellite Comms, Photography, Chess',
+          status: 'Offline',
+          orbitLocation: 'Last Orbit: Mars Relay',
+          hasRings: false,
+          ringColor: '#818cf8',
+          glowColor: '#818cf8',
+          styleIdx: 2,
+          pos: new THREE.Vector3(7.6, 13.6, 0.6),
+          avatarUrl: generateStylizedAvatarDataURL('Noah', '#818cf8', '#1e1b4b', 4)
+        },
+        {
+          id: 'sora',
+          name: 'Sora',
+          groupId: 'college',
+          connection: 'Connected via college',
+          orbitalPath: 'Design & Media 2023',
+          sharedMissions: '3 Interactive Galaxies',
+          interests: '3D Typography, Nebula Art, Stargazing',
+          status: 'Online',
+          orbitLocation: 'Current Orbit: Earth',
+          hasRings: true,
+          ringColor: '#c084fc',
+          glowColor: '#c084fc',
+          styleIdx: 1,
+          pos: new THREE.Vector3(19.8, 9.4, 0.9),
+          avatarUrl: generateStylizedAvatarDataURL('Sora', '#c084fc', '#2e1065', 5)
+        },
+        {
+          id: 'elena',
+          name: 'Elena',
+          groupId: 'hometown',
+          connection: 'Connected via hometown',
+          orbitalPath: 'hometown Starlight High',
+          sharedMissions: '7 Summer Roadtrips',
+          interests: 'Indie Music, Astronomy Club, Hiking',
+          status: 'Online',
+          orbitLocation: 'Current Orbit: Earth',
+          hasRings: true,
+          ringColor: '#38bdf8',
+          glowColor: '#38bdf8',
+          styleIdx: 4,
+          pos: new THREE.Vector3(-13.2, -6.4, 1.2),
+          avatarUrl: generateStylizedAvatarDataURL('Elena', '#38bdf8', '#0c4a6e', 6)
+        },
+        {
+          id: 'marcus',
+          name: 'Marcus',
+          groupId: 'hometown',
+          connection: 'Connected via hometown',
+          orbitalPath: 'Childhood Neighbors',
+          sharedMissions: '4 Co-op Campaigns',
+          interests: 'Game Engines, Retro Sci-Fi, Espresso',
+          status: 'Online',
+          orbitLocation: 'Current Orbit: Earth',
+          hasRings: true,
+          ringColor: '#f59e0b',
+          glowColor: '#fb923c',
+          styleIdx: 5,
+          pos: new THREE.Vector3(-6.8, -7.8, 1.6),
+          avatarUrl: generateStylizedAvatarDataURL('Marcus', '#fb923c', '#431407', 7)
+        },
+        {
+          id: 'chloe',
+          name: 'Chloe',
+          groupId: 'hometown',
+          connection: 'Connected via hometown',
+          orbitalPath: 'Hometown Observatory',
+          sharedMissions: '6 Meteor Shower Watches',
+          interests: 'Astrophotography, Ceramics, Jazz',
+          status: 'Online',
+          orbitLocation: 'Current Orbit: Earth',
+          hasRings: true,
+          ringColor: '#7dd3fc',
+          glowColor: '#38bdf8',
+          styleIdx: 7,
+          pos: new THREE.Vector3(-0.6, -6.6, 1.1),
+          avatarUrl: generateStylizedAvatarDataURL('Chloe', '#7dd3fc', '#172554', 8)
+        },
+        {
+          id: 'ethan',
+          name: 'Ethan',
+          groupId: 'hometown',
+          connection: 'Connected via hometown',
+          orbitalPath: 'hometown Track Team',
+          sharedMissions: '2 Marathon Relays',
+          interests: 'Trail Running, Kayaking, Acoustics',
+          status: 'Offline',
+          orbitLocation: 'Last Orbit: Pacific Sector',
+          hasRings: false,
+          ringColor: '#34d399',
+          glowColor: '#34d399',
+          styleIdx: 2,
+          pos: new THREE.Vector3(-7.4, -18.2, 0.9),
+          avatarUrl: generateStylizedAvatarDataURL('Ethan', '#34d399', '#064e3b', 9)
+        },
+        {
+          id: 'zara',
+          name: 'Zara',
+          groupId: 'hometown',
+          connection: 'Connected via hometown',
+          orbitalPath: 'Hometown Arts Collective',
+          sharedMissions: '4 Exhibition Launches',
+          interests: 'Digital Sculpture, Cosmic Lore, Tea',
+          status: 'Online',
+          orbitLocation: 'Current Orbit: Earth',
+          hasRings: true,
+          ringColor: '#a855f7',
+          glowColor: '#a855f7',
+          styleIdx: 0,
+          pos: new THREE.Vector3(0.8, -20.8, 1.3),
+          avatarUrl: generateStylizedAvatarDataURL('Zara', '#a855f7', '#3b0764', 10)
+        },
+        {
+          id: 'leo',
+          name: 'Leo',
+          groupId: 'hometown',
+          connection: 'Connected via hometown',
+          orbitalPath: 'Hometown Robotics Club',
+          sharedMissions: '3 Drone Builds',
+          interests: 'FPV Flight, Electronics, Sci-Fi Novels',
+          status: 'Online',
+          orbitLocation: 'Current Orbit: Earth',
+          hasRings: false,
+          ringColor: '#2dd4bf',
+          glowColor: '#2dd4bf',
+          styleIdx: 6,
+          pos: new THREE.Vector3(7.4, -13.8, 0.6),
+          avatarUrl: generateStylizedAvatarDataURL('Leo', '#2dd4bf', '#134e4a', 11)
+        },
+        {
+          id: 'kai',
+          name: 'Kai',
+          groupId: 'school',
+          connection: 'Connected via school',
+          orbitalPath: 'Northside Academy 2019',
+          sharedMissions: '4 Science Fair Finals',
+          interests: 'Telescopes, Origami, Classical Piano',
+          status: 'Online',
+          orbitLocation: 'Current Orbit: Earth',
+          hasRings: true,
+          ringColor: '#f59e0b',
+          glowColor: '#f59e0b',
+          styleIdx: 3,
+          pos: new THREE.Vector3(-19.8, 12.8, -1.8),
+          avatarUrl: generateStylizedAvatarDataURL('Kai', '#f59e0b', '#451a03', 12)
+        }
+      ],
+      edges: [
+        // College Constellation
+        ['liam', 'sv_c1', 'college'],
+        ['sv_c1', 'noah', 'college'],
+        ['liam', 'noah', 'college'],
+        ['noah', 'sv_c3', 'college'],
+        ['liam', 'sv_c3', 'college'],
+        ['sv_c2', 'aria', 'college'],
+        ['sv_c2', 'sv_c4', 'college'],
+        ['aria', 'sv_c4', 'college'],
+        ['sv_c3', 'sv_c2', 'college'],
+        ['maya', 'sv_c3', 'college'],
+        ['maya', 'sora', 'college'],
+        ['sora', 'sv_c4', 'college'],
+
+        // Hometown Constellation
+        ['elena', 'sv_h1', 'hometown'],
+        ['elena', 'marcus', 'hometown'],
+        ['marcus', 'chloe', 'hometown'],
+        ['sv_h1', 'sv_h2', 'hometown'],
+        ['sv_h2', 'ethan', 'hometown'],
+        ['ethan', 'sv_h3', 'hometown'],
+        ['sv_h2', 'sv_h3', 'hometown'],
+        ['chloe', 'sv_h3', 'hometown'],
+        ['sv_h3', 'zara', 'hometown'],
+        ['zara', 'sv_h4', 'hometown'],
+        ['sv_h4', 'leo', 'hometown'],
+        ['chloe', 'leo', 'hometown'],
+
+        // School Constellation
+        ['kai', 'sv_s1', 'school'],
+        ['kai', 'liam', 'school']
+      ]
+    };
+
+    // =========================================================================
+    // 3. THREE.JS SCENE, CAMERA, RENDERER & ORBIT CONTROLS
+    // =========================================================================
+    const canvas = document.getElementById('galaxy-canvas');
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x040714, 0.0052);
+
+    const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 650);
+    camera.position.set(0, 0.5, 68);
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      powerPreference: 'high-performance',
+      preserveDrawingBuffer: true
+    });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.rotateSpeed = 0.78;
+    controls.zoomSpeed = 0.9;
+    controls.panSpeed = 0.85;
+    controls.minDistance = 8;
+    controls.maxDistance = 125;
+    controls.minPolarAngle = 0.08;
+    controls.maxPolarAngle = Math.PI - 0.08;
+    controls.target.set(0, 0.5, 0);
+
+    // Smooth Free-Rotation Assist: Prevents hitching at poles or screen edges when dragging
+    let isDraggingCanvas = false;
+    canvas.addEventListener('pointerdown', (e) => {
+      isDraggingCanvas = true;
+      if (canvas.setPointerCapture) {
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+    });
+    window.addEventListener('pointerup', (e) => {
+      isDraggingCanvas = false;
+      if (canvas.releasePointerCapture) {
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+    });
+
+    // Realistic Single Sun + Faint Starlight Fill (true dark-side contrast, no neon rim light)
+    const ambientLight = new THREE.AmbientLight(0x1a2130, 0.38);
+    scene.add(ambientLight);
+
+    const keyStarLight = new THREE.DirectionalLight(0xfff4e0, 2.55);
+    keyStarLight.position.set(26, 18, 22);
+    scene.add(keyStarLight);
+
+    const rimNebulaLight = new THREE.PointLight(0x6d7fb5, 0.55, 140);
+    rimNebulaLight.position.set(-28, 16, 10);
+    scene.add(rimNebulaLight);
+
+    const tealBounceLight = new THREE.PointLight(0x4a6b6e, 0.4, 140);
+    tealBounceLight.position.set(24, -20, 12);
+    scene.add(tealBounceLight);
+    // Interstellar-Grade Photorealistic Planet Albedo, Bump, Roughness & Cloud Map Generator
+    const INTERSTELLAR_BIOMES = [
+      'miller_ocean',     // Deep sapphire-slate global ocean with tidal wave ridges & bright cloud cyclones
+      'mann_glacier',     // Fractured ice-blue crevasses, frozen ridges & snowfields
+      'edmunds_desert',   // Warm ochre/terracotta canyons, dunes & rocky mesas
+      'saturn_gold',      // Creamy gold, amber & bronze turbulent gas giant bands
+      'neptune_cobalt',   // Deep cobalt/cerulean supersonic methane storms & white cirrus streaks
+      'volcanic_obsidian',// Dark basalt crust veined with glowing amber/crimson tectonic magma fissures
+      'emerald_gaia',     // Lush teal continents, sapphire seas & swirling white cloud systems
+      'jupiter_crimson'   // Rust, ivory & umber zonal belts with giant swirling anticyclone storms
+    ];
+
+    function createRealisticPlanetMaps(seedIndex = 0, forcedBiome = null) {
+      const biomeType = forcedBiome || INTERSTELLAR_BIOMES[seedIndex % INTERSTELLAR_BIOMES.length];
+      const w = 640;
+      const h = 320;
+      const colorCanvas = document.createElement('canvas');
+      colorCanvas.width = w;
+      colorCanvas.height = h;
+      const ctx = colorCanvas.getContext('2d');
+
+      const bumpCanvas = document.createElement('canvas');
+      bumpCanvas.width = w;
+      bumpCanvas.height = h;
+      const bCtx = bumpCanvas.getContext('2d');
+
+      const cloudCanvas = document.createElement('canvas');
+      cloudCanvas.width = w;
+      cloudCanvas.height = h;
+      const cCtx = cloudCanvas.getContext('2d');
+
+      // Deterministic pseudo-random per planet so every single planet has its own unique geography
+      let s = (seedIndex + 1) * 9301 + 49297;
+      const rand = () => {
+        s = (s * 1664525 + 1013904223) % 4294967296;
+        return s / 4294967296;
+      };
+      // Cheap deterministic multi-octave turbulence (stand-in for Perlin) used to bend bands,
+      // coastlines & cracks into irregular, photographic shapes instead of clean ellipses.
+      const turb = (x, y, f = 1) => {
+        return (
+          Math.sin(x * 0.018 * f + seedIndex * 2.3 + Math.cos(y * 0.021 * f)) * 0.5 +
+          Math.sin(x * 0.055 * f - y * 0.04 * f + seedIndex * 1.4) * 0.3 +
+          Math.sin((x + y) * 0.009 * f + seedIndex * 0.7) * 0.2
+        );
+      };
+
+      bCtx.fillStyle = '#505050';
+      bCtx.fillRect(0, 0, w, h);
+
+      if (biomeType === 'saturn_gold' || biomeType === 'jupiter_crimson' || biomeType === 'neptune_cobalt') {
+        // Turbulent Jet-Stream Banding (Jupiter/Saturn/Neptune style) — irregular band edges, not flat stripes
+        const palettes = {
+          saturn_gold: ['#efe2b8', '#d9c48e', '#c2a567', '#f6edd0', '#a8895a', '#e0cf9e'],
+          jupiter_crimson: ['#d9a06a', '#f1e3cc', '#b5633a', '#e0c39a', '#8a5234', '#c77f4d'],
+          neptune_cobalt: ['#2c5fd6', '#3f8fd1', '#163a7a', '#6fc3ee', '#0b1a3d', '#1d4fa8']
+        };
+        const pal = palettes[biomeType];
+
+        for (let y = 0; y < h; y++) {
+          const lat = y / h;
+          const bend = turb(y * 3.2, seedIndex * 50, 1.4) * 10; // irregular vertical drift of band edge
+          const colIdx = Math.abs(Math.floor((lat * 11 + bend * 0.5 + seedIndex) % pal.length));
+          const rowGrad = ctx.createLinearGradient(0, y, w, y);
+          const shade = 0.85 + turb(0, y, 2.2) * 0.18;
+          rowGrad.addColorStop(0, pal[colIdx]);
+          rowGrad.addColorStop(0.5, pal[(colIdx + 1) % pal.length]);
+          rowGrad.addColorStop(1, pal[colIdx]);
+          ctx.globalAlpha = Math.min(1, Math.max(0.55, shade));
+          ctx.fillStyle = rowGrad;
+          ctx.fillRect(0, y, w, 1.4);
+          ctx.globalAlpha = 1;
+
+          const bVal = Math.floor(118 + turb(0, y, 1.8) * 28);
+          bCtx.fillStyle = `rgb(${bVal},${bVal},${bVal})`;
+          bCtx.fillRect(0, y, w, 1.4);
+        }
+
+        // Fine turbulent jet streaks riding along each band (irregular, hand-painted feel)
+        for (let y = 6; y < h - 6; y += 3) {
+          ctx.strokeStyle = (y % 6 === 0) ? 'rgba(255,255,255,0.10)' : 'rgba(5,10,20,0.12)';
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 8) {
+            const yy = y + turb(x, y, 2.6) * 3.2;
+            if (x === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+          }
+          ctx.stroke();
+        }
+
+        // One unmistakable signature "Great Spot" (Jupiter's Red Spot / Neptune's Dark Spot),
+        // plus a couple of smaller companion storms — reads as a single recognizable feature.
+        const spotIsWarm = biomeType === 'jupiter_crimson';
+        const gsx = w * (0.3 + rand() * 0.25);
+        const gsy = h * (0.58 + rand() * 0.14);
+        const gsrx = w * 0.1, gsry = h * 0.065;
+        ctx.save();
+        ctx.translate(gsx, gsy);
+        ctx.scale(1, 0.6);
+        const gsg = ctx.createRadialGradient(-gsrx * 0.25, -gsry * 0.25, 2, 0, 0, gsrx * 1.6);
+        if (spotIsWarm) {
+          gsg.addColorStop(0, 'rgba(255,214,186,0.9)');
+          gsg.addColorStop(0.4, 'rgba(201,84,58,0.85)');
+          gsg.addColorStop(0.75, 'rgba(120,45,30,0.55)');
+        } else {
+          gsg.addColorStop(0, 'rgba(210,230,250,0.8)');
+          gsg.addColorStop(0.4, 'rgba(20,35,70,0.75)');
+          gsg.addColorStop(0.75, 'rgba(8,16,40,0.5)');
+        }
+        gsg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = gsg;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, gsrx * 1.6, gsrx * 1.6, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = spotIsWarm ? 'rgba(90,35,22,0.35)' : 'rgba(10,20,50,0.35)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, gsrx * 1.45, gsrx * 1.45, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+        bCtx.fillStyle = 'rgba(210,210,210,0.55)';
+        bCtx.beginPath();
+        bCtx.ellipse(gsx, gsy, gsrx, gsry, 0, 0, Math.PI * 2);
+        bCtx.fill();
+
+        const stormCount = 2 + (seedIndex % 2);
+        for (let st = 0; st < stormCount; st++) {
+          const sx = 40 + rand() * (w - 80);
+          const sy = 40 + rand() * (h - 80);
+          const rx = 12 + rand() * 14;
+          const ry = 6 + rand() * 6;
+          const sg = ctx.createRadialGradient(sx - rx * 0.2, sy - ry * 0.2, 2, sx, sy, rx);
+          sg.addColorStop(0, biomeType === 'neptune_cobalt' ? 'rgba(224,242,254,0.6)' : 'rgba(255,230,200,0.55)');
+          sg.addColorStop(0.6, 'rgba(120,45,30,0.22)');
+          sg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = sg;
+          ctx.beginPath();
+          ctx.ellipse(sx, sy, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (biomeType === 'miller_ocean') {
+        // Deep Ocean World — turbulent wave fields instead of clean ellipses
+        const oceanGrad = ctx.createLinearGradient(0, 0, 0, h);
+        oceanGrad.addColorStop(0, '#d7e3ee');
+        oceanGrad.addColorStop(0.08, '#0e5a85');
+        oceanGrad.addColorStop(0.5, '#063a5e');
+        oceanGrad.addColorStop(0.92, '#0e5a85');
+        oceanGrad.addColorStop(1, '#d7e3ee');
+        ctx.fillStyle = oceanGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        for (let y = 20; y < h - 20; y += 2) {
+          ctx.strokeStyle = (Math.floor(y / 2) % 2 === 0) ? 'rgba(125,211,252,0.10)' : 'rgba(3,20,40,0.12)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 10) {
+            const yy = y + turb(x, y, 2) * 3;
+            if (x === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+          }
+          ctx.stroke();
+        }
+        // Scattered sun-glint shoals
+        for (let i = 0; i < 30; i++) {
+          const cx = rand() * w;
+          const cy = 24 + rand() * (h - 48);
+          const rg = ctx.createRadialGradient(cx, cy, 0, cx, cy, 10 + rand() * 20);
+          rg.addColorStop(0, 'rgba(224,242,254,0.22)');
+          rg.addColorStop(1, 'rgba(224,242,254,0)');
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 10 + rand() * 20, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (biomeType === 'mann_glacier') {
+        // Fractured Glacier World — organic crack network instead of ellipse "ice floes"
+        const iceGrad = ctx.createLinearGradient(0, 0, 0, h);
+        iceGrad.addColorStop(0, '#eff6ff');
+        iceGrad.addColorStop(0.5, '#cfe3f7');
+        iceGrad.addColorStop(1, '#eff6ff');
+        ctx.fillStyle = iceGrad;
+        ctx.fillRect(0, 0, w, h);
+        for (let i = 0; i < 70; i++) {
+          const cx = rand() * w;
+          const cy = rand() * h;
+          const rx = 20 + rand() * 55;
+          const ry = 10 + rand() * 30;
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(125,180,235,0.3)' : 'rgba(71,85,105,0.16)';
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rx, ry, turb(cx, cy) * 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Jagged crevasse fracture network
+        for (let v = 0; v < 40; v++) {
+          let vx = rand() * w;
+          let vy = rand() * h;
+          ctx.strokeStyle = 'rgba(30, 58, 138, 0.4)';
+          ctx.lineWidth = 1 + rand() * 1.2;
+          ctx.beginPath();
+          ctx.moveTo(vx, vy);
+          for (let step = 0; step < 7; step++) {
+            vx += (rand() - 0.5) * 30;
+            vy += (rand() - 0.5) * 20;
+            ctx.lineTo(vx, vy);
+          }
+          ctx.stroke();
+
+          bCtx.strokeStyle = 'rgba(245,245,245,0.6)';
+          bCtx.lineWidth = 1.4;
+          bCtx.stroke();
+        }
+      } else if (biomeType === 'volcanic_obsidian') {
+        // Dark Basalt Crust with Glowing Tectonic Lava Fissures — branching crack network
+        ctx.fillStyle = '#121019';
+        ctx.fillRect(0, 0, w, h);
+        for (let i = 0; i < 70; i++) {
+          const cx = rand() * w;
+          const cy = rand() * h;
+          ctx.fillStyle = 'rgba(39, 39, 42, 0.5)';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 8 + rand() * 24, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        for (let v = 0; v < 34; v++) {
+          let vx = rand() * w;
+          let vy = rand() * h;
+          ctx.strokeStyle = v % 2 === 0 ? 'rgba(249, 115, 22, 0.78)' : 'rgba(239, 68, 68, 0.6)';
+          ctx.lineWidth = 1 + rand() * 1.6;
+          ctx.beginPath();
+          ctx.moveTo(vx, vy);
+          for (let step = 0; step < 7; step++) {
+            vx += (rand() - 0.42) * 28 + turb(vx, vy) * 6;
+            vy += (rand() - 0.5) * 20;
+            ctx.lineTo(vx, vy);
+          }
+          ctx.stroke();
+        }
+      } else {
+        // Terran / Desert / Lunar — clustered-lobe continents for jagged, non-elliptical coastlines
+        const isDesert = biomeType === 'edmunds_desert';
+        const isLunar = biomeType === 'lunar';
+        const seaColor = isLunar ? '#3a4556' : (isDesert ? '#a8441f' : '#0c3a5c');
+        const landColor = isLunar ? 'rgba(148,163,184,0.38)' : (isDesert ? 'rgba(96,45,24,0.45)' : 'rgba(45,110,70,0.55)');
+        const highlandColor = isLunar ? 'rgba(226,232,240,0.3)' : (isDesert ? 'rgba(214,138,88,0.4)' : 'rgba(120,160,70,0.4)');
+
+        ctx.fillStyle = seaColor;
+        ctx.fillRect(0, 0, w, h);
+
+        if (!isLunar) {
+          const polarGradN = ctx.createLinearGradient(0, 0, 0, 22);
+          polarGradN.addColorStop(0, 'rgba(245,248,252,0.85)');
+          polarGradN.addColorStop(1, 'rgba(245,248,252,0)');
+          ctx.fillStyle = polarGradN;
+          ctx.fillRect(0, 0, w, 24);
+          const polarGradS = ctx.createLinearGradient(0, h - 22, 0, h);
+          polarGradS.addColorStop(0, 'rgba(245,248,252,0)');
+          polarGradS.addColorStop(1, 'rgba(245,248,252,0.85)');
+          ctx.fillStyle = polarGradS;
+          ctx.fillRect(0, h - 24, w, 24);
+        }
+
+        // Continents built from clusters of overlapping lobes so coastlines read as organic, not ellipse-stamped
+        const continentCount = isLunar ? 10 : 7;
+        for (let i = 0; i < continentCount; i++) {
+          const baseX = rand() * w;
+          const baseY = 26 + rand() * (h - 52);
+          const lobes = 4 + Math.floor(rand() * 4);
+          for (let l = 0; l < lobes; l++) {
+            const cx = baseX + (rand() - 0.5) * 60;
+            const cy = baseY + (rand() - 0.5) * 34;
+            const rx = 10 + rand() * 30;
+            const ry = 6 + rand() * 16;
+            const rot = rand() * Math.PI;
+            ctx.fillStyle = l % 3 === 0 ? highlandColor : landColor;
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, rx, ry, rot, 0, Math.PI * 2);
+            ctx.fill();
+
+            const bGrad = bCtx.createRadialGradient(cx, cy, 2, cx, cy, rx);
+            bGrad.addColorStop(0, 'rgba(235, 235, 235, 0.6)');
+            bGrad.addColorStop(1, 'rgba(80, 80, 80, 0)');
+            bCtx.fillStyle = bGrad;
+            bCtx.beginPath();
+            bCtx.ellipse(cx, cy, rx, ry, rot, 0, Math.PI * 2);
+            bCtx.fill();
+          }
+        }
+
+        // Realistic Impact Craters (varied size, soft shading)
+        const craterCount = isLunar ? 70 : 20;
+        for (let i = 0; i < craterCount; i++) {
+          const cx = rand() * w;
+          const cy = 20 + rand() * (h - 40);
+          const cr = 2.5 + rand() * 14;
+
+          ctx.fillStyle = 'rgba(3, 7, 18, 0.34)';
+          ctx.beginPath();
+          ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.arc(cx - 0.8, cy - 0.8, cr, 0.15 * Math.PI, 1.15 * Math.PI);
+          ctx.stroke();
+
+          bCtx.fillStyle = 'rgba(22, 22, 22, 0.65)';
+          bCtx.beginPath();
+          bCtx.arc(cx, cy, cr * 0.85, 0, Math.PI * 2);
+          bCtx.fill();
+          bCtx.strokeStyle = 'rgba(245, 245, 245, 0.75)';
+          bCtx.lineWidth = 1.4;
+          bCtx.beginPath();
+          bCtx.arc(cx, cy, cr, 0, Math.PI * 2);
+          bCtx.stroke();
+        }
+      }
+
+      // Fine surface grain so the whole globe reads as photographed, not flat-painted
+      for (let g = 0; g < 2600; g++) {
+        const gx = rand() * w;
+        const gy = rand() * h;
+        ctx.fillStyle = rand() > 0.5 ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.03)';
+        ctx.fillRect(gx, gy, 1, 1);
+      }
+
+      // Separate Transparent Atmospheric Cloud Layer — wispy multi-lobe clusters, off-white tone
+      cCtx.clearRect(0, 0, w, h);
+      if (biomeType !== 'lunar' && biomeType !== 'volcanic_obsidian') {
+        const clusterCount = 20;
+        for (let c = 0; c < clusterCount; c++) {
+          const baseX = rand() * w;
+          const baseY = 18 + rand() * (h - 36);
+          const wisps = 3 + Math.floor(rand() * 3);
+          for (let wi = 0; wi < wisps; wi++) {
+            const wx = baseX + (rand() - 0.5) * 50;
+            const wy = baseY + (rand() - 0.5) * 10;
+            const cw = 16 + rand() * 46;
+            const ch = 3 + rand() * 8;
+            const cg = cCtx.createRadialGradient(wx, wy, 1, wx, wy, cw * 0.6);
+            cg.addColorStop(0, 'rgba(250, 248, 244, 0.42)');
+            cg.addColorStop(0.6, 'rgba(226, 232, 240, 0.18)');
+            cg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            cCtx.fillStyle = cg;
+            cCtx.beginPath();
+            cCtx.ellipse(wx, wy, cw, ch, (rand() - 0.5) * 0.4, 0, Math.PI * 2);
+            cCtx.fill();
+          }
+        }
+      }
+
+      const map = new THREE.CanvasTexture(colorCanvas);
+      map.wrapS = THREE.RepeatWrapping;
+      map.wrapT = THREE.ClampToEdgeWrapping;
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.anisotropy = 4;
+
+      const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+      bumpMap.wrapS = THREE.RepeatWrapping;
+      bumpMap.wrapT = THREE.ClampToEdgeWrapping;
+
+      const cloudMap = new THREE.CanvasTexture(cloudCanvas);
+      cloudMap.wrapS = THREE.RepeatWrapping;
+      cloudMap.wrapT = THREE.ClampToEdgeWrapping;
+      cloudMap.colorSpace = THREE.SRGBColorSpace;
+
+      return { map, bumpMap, cloudMap, biomeType };
+    }
+
+    function createSoftGlowTexture(innerColor, midColor, outerColor) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(128, 128, 4, 128, 128, 128);
+      g.addColorStop(0, innerColor);
+      g.addColorStop(0.45, midColor);
+      g.addColorStop(1, outerColor);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 256, 256);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // Procedural Seamless 360-Degree Milky Way Sky Sphere (No Top/Bottom Straight Black Line!)
+    function createMilkyWaySkyDome() {
+      const c = document.createElement('canvas');
+      c.width = 2048;
+      c.height = 1024;
+      const ctx = c.getContext('2d');
+
+      // Deep seamless cosmic background gradient across poles & equator
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, 1024);
+      skyGrad.addColorStop(0, '#060a1c');
+      skyGrad.addColorStop(0.22, '#070b1e');
+      skyGrad.addColorStop(0.5, '#040714');
+      skyGrad.addColorStop(0.78, '#070b1e');
+      skyGrad.addColorStop(1, '#060a1c');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, 2048, 1024);
+
+      // One dominant warm galactic-core glow (like a real spiral-galaxy photo) instead of
+      // scattered candy-colored corner blobs, surrounded by cooler blue dust.
+      const coreX = 1180, coreY = 500;
+      const coreGlow = ctx.createRadialGradient(coreX, coreY, 6, coreX, coreY, 260);
+      coreGlow.addColorStop(0, 'rgba(255, 244, 214, 0.55)');
+      coreGlow.addColorStop(0.18, 'rgba(255, 224, 170, 0.32)');
+      coreGlow.addColorStop(0.45, 'rgba(180, 150, 120, 0.14)');
+      coreGlow.addColorStop(1, 'rgba(6, 10, 28, 0)');
+      ctx.fillStyle = coreGlow;
+      ctx.fillRect(0, 0, 2048, 1024);
+
+      const poleClouds = [
+        { x: 420, y: 120, r: 420, c1: 'rgba(40, 70, 130, 0.18)', c2: 'rgba(6, 10, 28, 0)' },
+        { x: 1480, y: 140, r: 460, c1: 'rgba(30, 90, 120, 0.16)', c2: 'rgba(6, 10, 28, 0)' },
+        { x: 520, y: 900, r: 450, c1: 'rgba(35, 60, 120, 0.18)', c2: 'rgba(6, 10, 28, 0)' },
+        { x: 1540, y: 880, r: 440, c1: 'rgba(25, 80, 95, 0.16)', c2: 'rgba(6, 10, 28, 0)' }
+      ];
+      poleClouds.forEach((p) => {
+        const g = ctx.createRadialGradient(p.x, p.y, 10, p.x, p.y, p.r);
+        g.addColorStop(0, p.c1);
+        g.addColorStop(1, p.c2);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 2048, 1024);
+      });
+
+      // Full-sky background star dust (including zenith & nadir poles so there is zero black band)
+      for (let i = 0; i < 6500; i++) {
+        const sx = Math.random() * 2048;
+        const sy = Math.random() * 1024;
+        const alpha = 0.14 + Math.random() * 0.55;
+        const radius = 0.5 + Math.random() * 1.1;
+        ctx.fillStyle = i % 4 === 0
+          ? `rgba(186, 230, 253, ${alpha})`
+          : (i % 7 === 0 ? `rgba(233, 213, 255, ${alpha})` : `rgba(255, 255, 255, ${alpha})`);
+        ctx.beginPath();
+        ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Diagonal Milky Way Star Cloud Band
+      ctx.save();
+      ctx.translate(1024, 512);
+      ctx.rotate(-0.32);
+
+      const bandGrad = ctx.createLinearGradient(0, -240, 0, 240);
+      bandGrad.addColorStop(0, 'rgba(15, 23, 42, 0)');
+      bandGrad.addColorStop(0.25, 'rgba(70, 90, 140, 0.22)');
+      bandGrad.addColorStop(0.45, 'rgba(200, 220, 255, 0.3)');
+      bandGrad.addColorStop(0.5, 'rgba(255, 238, 200, 0.3)');
+      bandGrad.addColorStop(0.56, 'rgba(140, 170, 220, 0.26)');
+      bandGrad.addColorStop(0.78, 'rgba(50, 70, 110, 0.2)');
+      bandGrad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+      ctx.fillStyle = bandGrad;
+      ctx.fillRect(-1400, -240, 2800, 480);
+
+      // Dense Milky Way unresolved micro-stars
+      for (let i = 0; i < 7000; i++) {
+        const x = (Math.random() - 0.5) * 2600;
+        const spreadY = (Math.random() - 0.5) * (Math.random() - 0.5) * 440;
+        const alpha = 0.18 + Math.random() * 0.7;
+        const r = Math.random() * 1.4;
+        ctx.fillStyle = i % 5 === 0
+          ? `rgba(253, 230, 138, ${alpha})`
+          : (i % 3 === 0 ? `rgba(186, 230, 253, ${alpha})` : `rgba(255, 255, 255, ${alpha})`);
+        ctx.beginPath();
+        ctx.arc(x, spreadY, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Dark Interstellar Dust Rift cutting through the Galactic Core
+      for (let i = 0; i < 95; i++) {
+        const dx = (Math.random() - 0.5) * 2400;
+        const dy = (Math.random() - 0.5) * 65;
+        const dr = 32 + Math.random() * 75;
+        const darkGrad = ctx.createRadialGradient(dx, dy, 4, dx, dy, dr);
+        darkGrad.addColorStop(0, 'rgba(3, 6, 18, 0.62)');
+        darkGrad.addColorStop(1, 'rgba(3, 6, 18, 0)');
+        ctx.fillStyle = darkGrad;
+        ctx.beginPath();
+        ctx.arc(dx, dy, dr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const domeGeo = new THREE.SphereGeometry(220, 64, 48);
+      const domeMat = new THREE.MeshBasicMaterial({
+        map: tex,
+        side: THREE.BackSide,
+        depthWrite: false,
+        fog: false
+      });
+      return new THREE.Mesh(domeGeo, domeMat);
+    }
+
+    const milkyWayDome = createMilkyWaySkyDome();
+    scene.add(milkyWayDome);
+
+    function createFourPointStarTexture() {
+      const c = document.createElement('canvas');
+      c.width = 128;
+      c.height = 128;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, 128, 128);
+
+      const halo = ctx.createRadialGradient(64, 64, 2, 64, 64, 56);
+      halo.addColorStop(0, 'rgba(255, 255, 255, 1)');
+      halo.addColorStop(0.25, 'rgba(186, 230, 253, 0.7)');
+      halo.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, 128, 128);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(64, 6);
+      ctx.quadraticCurveTo(67, 61, 122, 64);
+      ctx.quadraticCurveTo(67, 67, 64, 122);
+      ctx.quadraticCurveTo(61, 67, 6, 64);
+      ctx.quadraticCurveTo(61, 61, 64, 6);
+      ctx.fill();
+
+      return new THREE.CanvasTexture(c);
+    }
+
+    const starFlareTex = createFourPointStarTexture();
+
+    // Cinematic distant Sun glare, sitting along the key light's direction — the warm flare
+    // seen in real deep-space photography, instead of flat uniform ambient fill.
+    const sunGlowTex = createSoftGlowTexture(
+      'rgba(255, 252, 240, 1)',
+      'rgba(255, 221, 150, 0.45)',
+      'rgba(255, 180, 90, 0)'
+    );
+    const sunGlowMat = new THREE.SpriteMaterial({
+      map: sunGlowTex,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      opacity: 0.85
+    });
+    const sunGlowSprite = new THREE.Sprite(sunGlowMat);
+    const sunDir = keyStarLight.position.clone().normalize();
+    sunGlowSprite.position.copy(sunDir.multiplyScalar(190));
+    sunGlowSprite.scale.set(34, 34, 1);
+    scene.add(sunGlowSprite);
+
+    const sunCoreMat = new THREE.SpriteMaterial({
+      map: starFlareTex,
+      color: 0xfff6e0,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      opacity: 0.95
+    });
+    const sunCoreSprite = new THREE.Sprite(sunCoreMat);
+    sunCoreSprite.position.copy(sunGlowSprite.position);
+    sunCoreSprite.scale.set(7, 7, 1);
+    scene.add(sunCoreSprite);
+
+    // Volumetric Multi-Layered Nebula & Cosmic Fog Clouds (Spacious, Breathable Depth)
+    const nebulaGroup = new THREE.Group();
+    scene.add(nebulaGroup);
+
+    const nebulaConfigs = [
+      { pos: [-22, 11, -34], scale: 56, c1: 'rgba(120, 150, 220, 0.16)', c2: 'rgba(40, 50, 90, 0.07)' },
+      { pos: [-28, -6, -30], scale: 52, c1: 'rgba(100, 130, 200, 0.14)', c2: 'rgba(30, 40, 80, 0.06)' },
+      { pos: [20, -14, -32], scale: 58, c1: 'rgba(90, 170, 190, 0.15)', c2: 'rgba(20, 60, 70, 0.07)' },
+      { pos: [10, 18, -38], scale: 54, c1: 'rgba(140, 180, 230, 0.14)', c2: 'rgba(30, 50, 100, 0.06)' },
+      { pos: [-6, -20, -36], scale: 50, c1: 'rgba(230, 210, 170, 0.12)', c2: 'rgba(60, 50, 40, 0.04)' },
+      { pos: [0, 3, -46], scale: 72, c1: 'rgba(255, 238, 205, 0.14)', c2: 'rgba(40, 35, 30, 0.03)' },
+      // Top & Bottom Horizon Cosmic Star-Mist Clouds (Seamless zenith & nadir)
+      { pos: [-18, 30, -34], scale: 62, c1: 'rgba(80, 100, 160, 0.14)', c2: 'rgba(15, 23, 42, 0.0)' },
+      { pos: [20, 32, -36], scale: 64, c1: 'rgba(90, 150, 170, 0.13)', c2: 'rgba(15, 23, 42, 0.0)' },
+      { pos: [-20, -30, -34], scale: 64, c1: 'rgba(60, 90, 160, 0.14)', c2: 'rgba(15, 23, 42, 0.0)' },
+      { pos: [18, -32, -36], scale: 62, c1: 'rgba(70, 120, 125, 0.13)', c2: 'rgba(15, 23, 42, 0.0)' }
+    ];
+
+    nebulaConfigs.forEach((cfg, idx) => {
+      const tex = createSoftGlowTexture(cfg.c1, cfg.c2, 'rgba(0,0,0,0)');
+      const mat = new THREE.SpriteMaterial({
+        map: tex,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        opacity: 0.92
+      });
+      const sprite = new THREE.Sprite(mat);
+      sprite.position.set(...cfg.pos);
+      sprite.scale.set(cfg.scale, cfg.scale * 0.85, 1);
+      sprite.userData = { baseRot: idx * 0.7, speed: (idx % 2 === 0 ? 1 : -1) * 0.011 };
+      nebulaGroup.add(sprite);
+    });
+
+    // Multi-Depth 3D Starfield + Drifting Cosmic Dust
+    function createStarfield(count, spread, size, opacity) {
+      const geo = new THREE.BufferGeometry();
+      const positions = new Float32Array(count * 3);
+      const colors = new Float32Array(count * 3);
+      const palette = [
+        new THREE.Color('#ffffff'),
+        new THREE.Color('#bae6fd'),
+        new THREE.Color('#e9d5ff'),
+        new THREE.Color('#99f6e4')
+      ];
+
+      for (let i = 0; i < count; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * spread;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * spread;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * spread - 12;
+
+        const col = palette[Math.floor(Math.random() * palette.length)];
+        colors[i * 3] = col.r;
+        colors[i * 3 + 1] = col.g;
+        colors[i * 3 + 2] = col.b;
+      }
+
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+      const mat = new THREE.PointsMaterial({
+        size,
+        map: starFlareTex,
+        vertexColors: true,
+        transparent: true,
+        opacity,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+
+      return new THREE.Points(geo, mat);
+    }
+
+    const distantStars = createStarfield(1650, 155, 0.52, 0.85);
+    const foregroundDust = createStarfield(440, 72, 0.34, 0.62);
+    scene.add(distantStars, foregroundDust);
+
+    // =========================================================================
+    // 4B. BACKGROUND PROCEDURAL SPIRAL GALAXIES, TERRESTRIAL BODIES & SHOOTING STARS
+    // =========================================================================
+    const deepCosmosGroup = new THREE.Group();
+    scene.add(deepCosmosGroup);
+
+    const spiralGalaxies = [];
+    function createSpiralGalaxy(pos, radius, arms, coreHex, armHex, tiltEuler, rotSpeed) {
+      const galGroup = new THREE.Group();
+      galGroup.position.copy(pos);
+      galGroup.rotation.copy(tiltEuler);
+
+      const count = 900;
+      const geo = new THREE.BufferGeometry();
+      const positions = new Float32Array(count * 3);
+      const colors = new Float32Array(count * 3);
+      const cCore = new THREE.Color(coreHex);
+      const cArm = new THREE.Color(armHex);
+
+      for (let i = 0; i < count; i++) {
+        const r = Math.pow(Math.random(), 1.6) * radius;
+        const branchAngle = ((i % arms) / arms) * Math.PI * 2;
+        const spinAngle = r * 0.55;
+        const scatter = (Math.random() - 0.5) * (0.35 + r * 0.14);
+        const angle = branchAngle + spinAngle + scatter;
+
+        positions[i * 3] = Math.cos(angle) * r;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * (0.28 * (1 - r / radius));
+        positions[i * 3 + 2] = Math.sin(angle) * r;
+
+        const mixed = cCore.clone().lerp(cArm, Math.min(1, r / (radius * 0.78)));
+        colors[i * 3] = mixed.r;
+        colors[i * 3 + 1] = mixed.g;
+        colors[i * 3 + 2] = mixed.b;
+      }
+
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+      const mat = new THREE.PointsMaterial({
+        size: 0.42,
+        map: starFlareTex,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.78,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+
+      const points = new THREE.Points(geo, mat);
+      galGroup.add(points);
+
+      // Luminous Galactic Core Glow
+      const coreTex = createSoftGlowTexture(coreHex + 'cc', armHex + '44', 'rgba(0,0,0,0)');
+      const coreSprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: coreTex,
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        })
+      );
+      coreSprite.scale.set(radius * 1.15, radius * 1.15, 1);
+      galGroup.add(coreSprite);
+
+      deepCosmosGroup.add(galGroup);
+      spiralGalaxies.push({ group: galGroup, points, rotSpeed });
+    }
+
+    // Spawn 3 Random Distant Spiral Galaxies at varying depths & tilts
+    createSpiralGalaxy(
+      new THREE.Vector3(-26, 17, -34),
+      7.5,
+      3,
+      '#f5d0fe',
+      '#a855f7',
+      new THREE.Euler(0.95, 0.35, -0.4),
+      0.045
+    );
+    createSpiralGalaxy(
+      new THREE.Vector3(24, -16, -32),
+      8.5,
+      4,
+      '#bae6fd',
+      '#2dd4bf',
+      new THREE.Euler(-0.85, -0.4, 0.5),
+      -0.038
+    );
+    createSpiralGalaxy(
+      new THREE.Vector3(22, 18, -42),
+      6.2,
+      2,
+      '#fde68a',
+      '#6366f1',
+      new THREE.Euler(1.1, -0.25, 0.3),
+      0.032
+    );
+
+    // 3D Terrestrial Celestial Bodies (Cratered Moons, Gas Giants, Icy Dwarfs)
+    const terrestrialBodies = [];
+    function createTerrestrialBody(config) {
+      const bodyGroup = new THREE.Group();
+      bodyGroup.position.copy(config.pos);
+
+      const biome = config.isBanded ? 'saturn_gold' : 'lunar';
+      const { map, bumpMap } = createRealisticPlanetMaps(config.seed || 3, biome);
+
+      const geo = new THREE.SphereGeometry(config.radius, 48, 48);
+      const mat = new THREE.MeshStandardMaterial({
+        map,
+        bumpMap,
+        bumpScale: config.isBanded ? 0.03 : 0.14,
+        roughness: config.isBanded ? 0.42 : 0.86,
+        metalness: 0.06
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      bodyGroup.add(mesh);
+
+      // Subtle Atmospheric Rim Glow around Terrestrial Body
+      const atmoGeo = new THREE.SphereGeometry(config.radius * 1.07, 32, 32);
+      const atmoMat = new THREE.ShaderMaterial({
+        uniforms: {
+          uColor: { value: new THREE.Color(config.atmoHex) }
+        },
+        vertexShader: `
+          varying vec3 vNormal;
+          varying vec3 vViewPosition;
+          void main() {
+            vNormal = normalize(normalMatrix * normal);
+            vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+            vViewPosition = -mvPosition.xyz;
+            gl_Position = projectionMatrix * mvPosition;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uColor;
+          varying vec3 vNormal;
+          varying vec3 vViewPosition;
+          void main() {
+            vec3 viewDir = normalize(vViewPosition);
+            float rim = pow(1.0 - abs(dot(vNormal, viewDir)), 4.2);
+            gl_FragColor = vec4(uColor, rim * 0.38);
+          }
+        `,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      bodyGroup.add(new THREE.Mesh(atmoGeo, atmoMat));
+
+      // Optional Ring System on Distant Gas Giant
+      if (config.hasRings) {
+        const rGeo = new THREE.RingGeometry(config.radius * 1.35, config.radius * 2.15, 64);
+        const rMat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color(config.atmoHex),
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.34,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const rMesh = new THREE.Mesh(rGeo, rMat);
+        rMesh.rotation.x = Math.PI * 0.42;
+        rMesh.rotation.y = 0.25;
+        bodyGroup.add(rMesh);
+      }
+
+      deepCosmosGroup.add(bodyGroup);
+      terrestrialBodies.push({
+        group: bodyGroup,
+        mesh,
+        rotSpeed: config.rotSpeed || 0.08,
+        driftRadius: config.driftRadius || 0.35,
+        phase: Math.random() * Math.PI * 2,
+        basePos: config.pos.clone()
+      });
+    }
+
+    // Add 4 Realistic Terrestrial Planets & Cratered Moons in Deep Background
+    createTerrestrialBody({
+      pos: new THREE.Vector3(-27, -18, -28),
+      radius: 2.35,
+      atmoHex: '#60a5fa',
+      seed: 2,
+      isBanded: false,
+      rotSpeed: 0.065
+    });
+    createTerrestrialBody({
+      pos: new THREE.Vector3(26, 17, -32),
+      radius: 2.8,
+      atmoHex: '#38bdf8',
+      seed: 3,
+      isBanded: true,
+      hasRings: true,
+      rotSpeed: 0.05
+    });
+    createTerrestrialBody({
+      pos: new THREE.Vector3(-31, 8, -36),
+      radius: 1.45,
+      atmoHex: '#94a3b8',
+      seed: 5,
+      isBanded: false,
+      rotSpeed: -0.09
+    });
+    createTerrestrialBody({
+      pos: new THREE.Vector3(24, -8, -34),
+      radius: 1.65,
+      atmoHex: '#2dd4bf',
+      seed: 7,
+      isBanded: false,
+      rotSpeed: 0.075
+    });
+
+    // Tumbling 3D Rocky Asteroid Cluster in Background
+    const asteroids = [];
+    const { map: asteroidMap, bumpMap: asteroidBump } = createRealisticPlanetMaps(11, 'lunar');
+    const asteroidMat = new THREE.MeshStandardMaterial({
+      map: asteroidMap,
+      bumpMap: asteroidBump,
+      bumpScale: 0.12,
+      roughness: 0.92
+    });
+
+    for (let i = 0; i < 22; i++) {
+      const aGeo = new THREE.DodecahedronGeometry(0.16 + Math.random() * 0.28, 1);
+      // Slightly deform vertices so each rock looks organic
+      const posAttr = aGeo.attributes.position;
+      for (let v = 0; v < posAttr.count; v++) {
+        const scale = 0.8 + Math.sin(v * 3.1 + i) * 0.25;
+        posAttr.setXYZ(v, posAttr.getX(v) * scale, posAttr.getY(v) * scale, posAttr.getZ(v) * scale);
+      }
+      aGeo.computeVertexNormals();
+
+      const rock = new THREE.Mesh(aGeo, asteroidMat);
+      const angle = (i / 22) * Math.PI * 2;
+      const dist = 16 + Math.random() * 14;
+      rock.position.set(
+        Math.cos(angle) * dist,
+        (Math.random() - 0.5) * 18,
+        -12 - Math.random() * 16
+      );
+      deepCosmosGroup.add(rock);
+      asteroids.push({
+        mesh: rock,
+        orbitAngle: angle,
+        orbitDist: dist,
+        orbitSpeed: (0.015 + Math.random() * 0.02) * (i % 2 === 0 ? 1 : -1),
+        tumble: new THREE.Vector3(Math.random() * 0.4, Math.random() * 0.4, Math.random() * 0.4)
+      });
+    }
+
+    // Periodic Background Shooting Stars / Meteors & Pulsar Beacons
+    const shootingStars = [];
+    function spawnShootingStar() {
+      const startX = (Math.random() - 0.5) * 44;
+      const startY = 12 + Math.random() * 14;
+      const startZ = -14 - Math.random() * 18;
+      const start = new THREE.Vector3(startX, startY, startZ);
+      const dir = new THREE.Vector3(
+        (Math.random() > 0.5 ? 1 : -1) * (0.7 + Math.random() * 0.4),
+        -(0.45 + Math.random() * 0.35),
+        (Math.random() - 0.5) * 0.2
+      ).normalize();
+
+      const length = 4.5 + Math.random() * 3.5;
+      const tailEnd = start.clone().sub(dir.clone().multiplyScalar(length));
+
+      const geo = new THREE.BufferGeometry().setFromPoints([tailEnd, start]);
+      const mat = new THREE.LineBasicMaterial({
+        color: 0xbae6fd,
+        transparent: true,
+        opacity: 0.85,
+        blending: THREE.AdditiveBlending
+      });
+      const line = new THREE.Line(geo, mat);
+
+      const head = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: starFlareTex,
+          color: 0xffffff,
+          transparent: true,
+          blending: THREE.AdditiveBlending
+        })
+      );
+      head.scale.set(0.9, 0.9, 1);
+      head.position.copy(start);
+
+      deepCosmosGroup.add(line, head);
+      shootingStars.push({
+        line,
+        head,
+        pos: start,
+        dir,
+        length,
+        speed: 18 + Math.random() * 8,
+        life: 1.0
+      });
+    }
+
+    // Distant Pulsar Beacons (Slow rhythmic light waves in deep space)
+    const pulsars = [];
+    [
+      new THREE.Vector3(-15, 16, -26),
+      new THREE.Vector3(17, -14, -25)
+    ].forEach((pPos, idx) => {
+      const pSprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: starFlareTex,
+          color: idx === 0 ? 0xe9d5ff : 0x99f6e4,
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        })
+      );
+      pSprite.position.copy(pPos);
+      deepCosmosGroup.add(pSprite);
+      pulsars.push({ sprite: pSprite, phase: idx * 3.1 });
+    });
+
+    // Distant Gravitational Lensing Black Hole Singularity with Warped Accretion Halo
+    const singularityGroup = new THREE.Group();
+    singularityGroup.position.set(-28, -2, -36);
+    singularityGroup.rotation.set(0.45, 0.3, -0.35);
+
+    const eventHorizon = new THREE.Mesh(
+      new THREE.SphereGeometry(1.35, 32, 32),
+      new THREE.MeshBasicMaterial({ color: 0x000000 })
+    );
+    singularityGroup.add(eventHorizon);
+
+    const photonRing = new THREE.Mesh(
+      new THREE.RingGeometry(1.4, 1.62, 64),
+      new THREE.MeshBasicMaterial({
+        color: 0xfde68a,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.9,
+        blending: THREE.AdditiveBlending
+      })
+    );
+    singularityGroup.add(photonRing);
+
+    const accretionDisk = new THREE.Mesh(
+      new THREE.RingGeometry(1.65, 4.4, 64),
+      new THREE.MeshBasicMaterial({
+        color: 0xf59e0b,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.36,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      })
+    );
+    accretionDisk.rotation.x = Math.PI * 0.44;
+    singularityGroup.add(accretionDisk);
+    deepCosmosGroup.add(singularityGroup);
+
+    // Distant Supernova Remnant Ring & Cosmic Comet in Deep Space
+    const supernovaGroup = new THREE.Group();
+    supernovaGroup.position.set(32, 22, -48);
+    supernovaGroup.rotation.set(0.6, -0.4, 0.25);
+    const snRing1 = new THREE.Mesh(
+      new THREE.RingGeometry(3.2, 4.6, 64),
+      new THREE.MeshBasicMaterial({
+        color: 0x38bdf8,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.22,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      })
+    );
+    const snRing2 = new THREE.Mesh(
+      new THREE.RingGeometry(4.4, 5.4, 64),
+      new THREE.MeshBasicMaterial({
+        color: 0xf472b6,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.16,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      })
+    );
+    supernovaGroup.add(snRing1, snRing2);
+    deepCosmosGroup.add(supernovaGroup);
+
+    // =========================================================================
+    // 5. 3D CELESTIAL PLANET NODES, RINGS, FRESNEL SHADERS & CONSTELLATIONS
+    // =========================================================================
+    const universeGroup = new THREE.Group();
+    scene.add(universeGroup);
+
+    const planetMeshMap = new Map(); // friendId -> { group, sphere, ring, aura, moon, avatarSprite, friend }
+    const starVertexMap = new Map(); // vertexId -> sprite
+    const edgeObjects = []; // { line, pulseMesh, curve, groupId, activeOpacity }
+    const burstParticles = []; // Supernova spawn particles
+
+    // Custom Fresnel Atmospheric Rim Shader
+    function createFresnelMaterial(hexColor) {
+      const color = new THREE.Color(hexColor);
+      return new THREE.ShaderMaterial({
+        uniforms: {
+          uColor: { value: color },
+          uIntensity: { value: 0.7 }
+        },
+        vertexShader: `
+          varying vec3 vNormal;
+          varying vec3 vViewPosition;
+          void main() {
+            vNormal = normalize(normalMatrix * normal);
+            vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+            vViewPosition = -mvPosition.xyz;
+            gl_Position = projectionMatrix * mvPosition;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uColor;
+          uniform float uIntensity;
+          varying vec3 vNormal;
+          varying vec3 vViewPosition;
+          void main() {
+            vec3 viewDir = normalize(vViewPosition);
+            float fresnel = pow(1.0 - max(0.0, dot(vNormal, viewDir)), 3.6);
+            gl_FragColor = vec4(uColor, fresnel * uIntensity);
+          }
+        `,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -1
+      });
+    }
+
+    // Create Circular Masked Avatar Texture for 3D Node Core
+    function createCircularAvatarTexture(dataUrl, borderColor) {
+      const c = document.createElement('canvas');
+      c.width = 320;
+      c.height = 320;
+      const ctx = c.getContext('2d');
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+
+      const img = new Image();
+      img.onload = () => {
+        ctx.clearRect(0, 0, 320, 320);
+
+        // Dark backing plate for crisp contrast over bright planet surfaces
+        ctx.fillStyle = 'rgba(4, 9, 24, 0.88)';
+        ctx.beginPath();
+        ctx.arc(160, 160, 142, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Outer glowing ring
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(160, 160, 134, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(img, 18, 18, 284, 284);
+        ctx.restore();
+
+        // Crisp luminous rim
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 12;
+        ctx.beginPath();
+        ctx.arc(160, 160, 134, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Subtle inner white ring for clarity
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(160, 160, 126, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Subtle top glass highlight (kept light so face/initials stay super clear)
+        const gloss = ctx.createLinearGradient(0, 20, 0, 135);
+        gloss.addColorStop(0, 'rgba(255,255,255,0.24)');
+        gloss.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = gloss;
+        ctx.beginPath();
+        ctx.ellipse(160, 72, 92, 42, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        tex.needsUpdate = true;
+      };
+      img.src = dataUrl;
+      return tex;
+    }
+
+    // Create Procedural Planetary Ring Texture
+    function createPlanetaryRingTexture(hexColor) {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 64;
+      const ctx = c.getContext('2d');
+      const col = new THREE.Color(hexColor);
+      const r = Math.round(col.r * 255);
+      const g = Math.round(col.g * 255);
+      const b = Math.round(col.b * 255);
+
+      for (let x = 0; x < 512; x++) {
+        const u = x / 512;
+        const edgeFade = Math.sin(u * Math.PI);
+        const bands = 0.55 + 0.45 * Math.sin(u * 46.0) * Math.cos(u * 19.0);
+        const cassiniGap = u > 0.62 && u < 0.68 ? 0.12 : 1.0;
+        const alpha = Math.max(0, Math.min(1, edgeFade * bands * cassiniGap * 0.85));
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+        ctx.fillRect(x, 0, 1, 64);
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // Build a Single 3D Friend Planet Node (Interstellar-Grade Unique Textured Planet + Cloud Sphere + Portrait Badge)
+    function buildFriendNode(friend, index = 0) {
+      const grp = new THREE.Group();
+      grp.position.copy(friend.pos);
+
+      const baseRadius = (friend.hasRings ? 1.18 : 0.98) * 1.5;
+
+      // 1. Unique Interstellar-Style 3D Textured Planet Sphere (Distinct Biome & Relief per Friend)
+      const seedIdx = friend.styleIdx !== undefined ? friend.styleIdx : index;
+      const { map: planetMap, bumpMap: planetBump, cloudMap, biomeType } = createRealisticPlanetMaps(seedIdx);
+      const isGas = biomeType === 'saturn_gold' || biomeType === 'jupiter_crimson' || biomeType === 'neptune_cobalt';
+
+      const sphereGeo = new THREE.SphereGeometry(baseRadius, 56, 56);
+      const sphereMat = new THREE.MeshStandardMaterial({
+        map: planetMap,
+        bumpMap: planetBump,
+        bumpScale: isGas ? 0.025 : 0.16,
+        roughness: isGas ? 0.46 : (biomeType === 'miller_ocean' ? 0.28 : 0.82),
+        metalness: biomeType === 'miller_ocean' ? 0.18 : 0.05,
+        emissive: biomeType === 'volcanic_obsidian' ? new THREE.Color('#ea580c') : new THREE.Color('#000000'),
+        emissiveMap: biomeType === 'volcanic_obsidian' ? planetMap : null,
+        emissiveIntensity: biomeType === 'volcanic_obsidian' ? 0.55 : 0.0
+      });
+      const sphere = new THREE.Mesh(sphereGeo, sphereMat);
+      sphere.rotation.z = ((seedIdx % 5) - 2) * 0.14; // Realistic axial tilt per planet
+      sphere.userData = { friendId: friend.id, baseEmissiveIntensity: biomeType === 'volcanic_obsidian' ? 0.55 : 0.0 };
+      grp.add(sphere);
+
+      // 1B. Independent Rotating 3D Atmospheric Cloud Layer for Realism
+      const cloudGeo = new THREE.SphereGeometry(baseRadius * 1.032, 48, 48);
+      const cloudMat = new THREE.MeshStandardMaterial({
+        map: cloudMap,
+        transparent: true,
+        opacity: 0.88,
+        depthWrite: false,
+        roughness: 0.9,
+        polygonOffset: true,
+        polygonOffsetFactor: -2
+      });
+      const cloudSphere = new THREE.Mesh(cloudGeo, cloudMat);
+      cloudSphere.renderOrder = 1;
+      grp.add(cloudSphere);
+
+      // 2. Realistic Rayleigh Atmospheric Scattering Rim Halo
+      const atmoColors = {
+        miller_ocean: '#38bdf8',
+        mann_glacier: '#bae6fd',
+        edmunds_desert: '#fdba74',
+        saturn_gold: '#fde68a',
+        neptune_cobalt: '#60a5fa',
+        volcanic_obsidian: '#fb923c',
+        emerald_gaia: '#34d399',
+        jupiter_crimson: '#fca5a5'
+      };
+      const atmoHex = atmoColors[biomeType] || friend.glowColor;
+      const fresnelGeo = new THREE.SphereGeometry(baseRadius * 1.11, 36, 36);
+      const fresnelMat = createFresnelMaterial(atmoHex);
+      const fresnelMesh = new THREE.Mesh(fresnelGeo, fresnelMat);
+      fresnelMesh.renderOrder = 2;
+      grp.add(fresnelMesh);
+
+      // 3. Enlarged, Crisp Holographic Avatar Medallion Floating Clearly on Planet
+      const avatarTex = createCircularAvatarTexture(friend.avatarUrl, friend.ringColor || atmoHex);
+      const avatarMat = new THREE.SpriteMaterial({
+        map: avatarTex,
+        transparent: true,
+        depthTest: false,
+        depthWrite: false
+      });
+      const avatarSprite = new THREE.Sprite(avatarMat);
+      const spriteSize = baseRadius * 1.45;
+      avatarSprite.scale.set(spriteSize, spriteSize, 1);
+      avatarSprite.position.set(0, 0, 0);
+      avatarSprite.renderOrder = 6;
+      avatarSprite.userData = { friendId: friend.id, baseRadius };
+      grp.add(avatarSprite);
+
+      // 4. Optional Tilted 3D Planetary Ring System
+      let ringMesh = null;
+      if (friend.hasRings) {
+        const ringGeo = new THREE.RingGeometry(baseRadius * 1.42, baseRadius * 2.32, 64);
+        const ringTex = createPlanetaryRingTexture(friend.ringColor || '#38bdf8');
+        const ringMat = new THREE.MeshBasicMaterial({
+          map: ringTex,
+          side: THREE.DoubleSide,
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          opacity: 0.92,
+          polygonOffset: true,
+          polygonOffsetFactor: -3
+        });
+        ringMesh = new THREE.Mesh(ringGeo, ringMat);
+        ringMesh.rotation.x = Math.PI * 0.39;
+        ringMesh.rotation.y = (friend.styleIdx % 2 === 0 ? 1 : -1) * 0.24;
+        ringMesh.renderOrder = 3;
+        grp.add(ringMesh);
+      }
+
+      // 5. Orbiting Micro-Satellite Moon (for Online Friends)
+      let moonPivot = null;
+      if (friend.status === 'Online') {
+        moonPivot = new THREE.Group();
+        const moonGeo = new THREE.SphereGeometry(0.11, 16, 16);
+        const moonMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe });
+        const moon = new THREE.Mesh(moonGeo, moonMat);
+        moon.position.set(baseRadius * 1.55, 0.15, 0);
+        moonPivot.add(moon);
+        moonPivot.rotation.z = 0.35;
+        grp.add(moonPivot);
+      }
+
+      // 6. Subtle Outer Atmospheric Glow
+      const auraTex = createSoftGlowTexture(
+        atmoHex + '55',
+        atmoHex + '14',
+        'rgba(0,0,0,0)'
+      );
+      const auraMat = new THREE.SpriteMaterial({
+        map: auraTex,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const auraSprite = new THREE.Sprite(auraMat);
+      auraSprite.scale.set(baseRadius * 3.4, baseRadius * 3.4, 1);
+      auraSprite.renderOrder = 0;
+      grp.add(auraSprite);
+
+      universeGroup.add(grp);
+
+      const entry = {
+        id: friend.id,
+        friend,
+        group: grp,
+        sphere,
+        cloudSphere,
+        fresnelMat,
+        ringMesh,
+        moonPivot,
+        avatarSprite,
+        auraSprite,
+        baseY: friend.pos.y,
+        phase: Math.random() * Math.PI * 2
+      };
+      planetMeshMap.set(friend.id, entry);
+      return entry;
+    }
+
+    // Non-Overlapping Spatial Slot Finder for Newly Added Planets & Clusters
+    function findSpaciousPosition(anchorPos, minSeparation = 4.4, maxRadius = 7.5) {
+      for (let attempt = 0; attempt < 48; attempt++) {
+        const angle = (attempt * 2.39996) + Math.random() * 0.4; // Golden-angle spiral distribution
+        const dist = minSeparation + (attempt / 48) * (maxRadius - minSeparation);
+        const candidate = new THREE.Vector3(
+          anchorPos.x + Math.cos(angle) * dist,
+          anchorPos.y + Math.sin(angle) * dist,
+          anchorPos.z + ((attempt % 3) - 1) * 1.8
+        );
+
+        let tooClose = false;
+        for (const f of state.friends) {
+          if (f.pos.distanceTo(candidate) < minSeparation) {
+            tooClose = true;
+            break;
+          }
+        }
+        for (const sv of state.starVertices) {
+          if (sv.pos.distanceTo(candidate) < minSeparation * 0.75) {
+            tooClose = true;
+            break;
+          }
+        }
+        if (!tooClose) return candidate;
+      }
+      return anchorPos.clone().add(new THREE.Vector3(minSeparation + 1.5, minSeparation * 0.8, 1.5));
+    }
+
+    function findSpaciousClusterCenter() {
+      for (let attempt = 0; attempt < 40; attempt++) {
+        const angle = (state.groups.length + attempt) * 2.39996;
+        const radius = 26 + attempt * 1.8;
+        const candidate = new THREE.Vector3(
+          Math.cos(angle) * radius,
+          Math.sin(angle) * (radius * 0.78),
+          ((attempt % 3) - 1) * 4.5
+        );
+        const farEnough = state.groups.every((g) => g.center.distanceTo(candidate) >= 22);
+        if (farEnough) return candidate;
+      }
+      return new THREE.Vector3(28, -26, -4);
+    }
+
+    // Build Star Vertices (4-point glowing star intersections)
+    function buildStarVertex(sv) {
+      const mat = new THREE.SpriteMaterial({
+        map: starFlareTex,
+        color: 0xe0f2fe,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const sprite = new THREE.Sprite(mat);
+      sprite.position.copy(sv.pos);
+      const s = 1.45 * (sv.size || 1);
+      sprite.scale.set(s, s, 1);
+      sprite.userData = { sv, baseScale: s, phase: Math.random() * 6.28 };
+      universeGroup.add(sprite);
+      starVertexMap.set(sv.id, sprite);
+    }
+
+    function getNodePositionById(id) {
+      const f = state.friends.find((item) => item.id === id);
+      if (f) return f.pos;
+      const sv = state.starVertices.find((item) => item.id === id);
+      if (sv) return sv.pos;
+      return null;
+    }
+
+    // Build Constellation Energy Filaments + Animated Travelling Pulses
+    function rebuildConstellationEdges() {
+      // Clear previous edges
+      edgeObjects.forEach((e) => {
+        universeGroup.remove(e.line);
+        universeGroup.remove(e.pulseMesh);
+      });
+      edgeObjects.length = 0;
+
+      const pulseGeo = new THREE.SphereGeometry(0.11, 10, 10);
+
+      state.edges.forEach(([idA, idB, groupId]) => {
+        const pA = getNodePositionById(idA);
+        const pB = getNodePositionById(idB);
+        if (!pA || !pB) return;
+
+        const grp = state.groups.find((g) => g.id === groupId);
+        const lineColor = new THREE.Color(grp ? grp.color : '#38bdf8');
+
+        // Slight 3D arc midpoint for spatial elegance
+        const mid = new THREE.Vector3().addVectors(pA, pB).multiplyScalar(0.5);
+        mid.z += 0.35;
+
+        const curve = new THREE.QuadraticBezierCurve3(pA.clone(), mid, pB.clone());
+        const points = curve.getPoints(24);
+        const geo = new THREE.BufferGeometry().setFromPoints(points);
+
+        const mat = new THREE.LineBasicMaterial({
+          color: lineColor.clone().lerp(new THREE.Color('#e0f2fe'), 0.45),
+          transparent: true,
+          opacity: grp && grp.active ? 0.52 : 0.12,
+          blending: THREE.AdditiveBlending
+        });
+
+        const line = new THREE.Line(geo, mat);
+        universeGroup.add(line);
+
+        // Travelling light pulse along filament
+        const pulseMat = new THREE.MeshBasicMaterial({
+          color: 0xffffff,
+          transparent: true,
+          opacity: grp && grp.active ? 0.9 : 0.0
+        });
+        const pulseMesh = new THREE.Mesh(pulseGeo, pulseMat);
+        universeGroup.add(pulseMesh);
+
+        edgeObjects.push({
+          idA,
+          idB,
+          line,
+          pulseMesh,
+          curve,
+          groupId,
+          speed: 0.14 + Math.random() * 0.08,
+          offset: Math.random()
+        });
+      });
+    }
+
+    // Initialize all 3D Nodes & Edges (Spread slightly wider in 3D space for a spacious, uncrowded feel)
+    state.friends.forEach((f, idx) => {
+      f.pos.multiplyScalar(1.16);
+      buildFriendNode(f, idx);
+    });
+    state.starVertices.forEach((sv) => {
+      sv.pos.multiplyScalar(1.16);
+      buildStarVertex(sv);
+    });
+    state.groups.forEach((g) => g.center.multiplyScalar(1.16));
+    rebuildConstellationEdges();
+
+    // Supernova Particle Burst when spawning a new Friend Planet
+    function spawnSupernovaBurst(position, hexColor) {
+      const count = 48;
+      const geo = new THREE.BufferGeometry();
+      const positions = new Float32Array(count * 3);
+      const velocities = [];
+
+      for (let i = 0; i < count; i++) {
+        positions[i * 3] = position.x;
+        positions[i * 3 + 1] = position.y;
+        positions[i * 3 + 2] = position.z;
+
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        const spd = 2.5 + Math.random() * 4.5;
+        velocities.push(
+          new THREE.Vector3(
+            Math.sin(phi) * Math.cos(theta) * spd,
+            Math.sin(phi) * Math.sin(theta) * spd,
+            Math.cos(phi) * spd
+          )
+        );
+      }
+
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const mat = new THREE.PointsMaterial({
+        size: 0.45,
+        map: starFlareTex,
+        color: new THREE.Color(hexColor),
+        transparent: true,
+        opacity: 1,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+
+      const points = new THREE.Points(geo, mat);
+      universeGroup.add(points);
+      burstParticles.push({ points, velocities, life: 1.0 });
+    }
+
+    // =========================================================================
+    // 6. UI SIDEBAR, PROFILE CARD, CAMERA FLY-TO & RAYCAST INTERACTIONS
+    // =========================================================================
+    let hoveredFriendId = null;
+    let cameraAnim = null;
+    let toastTimeout = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById('cosmic-toast');
+      const msgEl = document.getElementById('cosmic-toast-msg');
+      msgEl.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    function flyCameraTo(targetPos, distance = 26) {
+      const dir = camera.position.clone().sub(controls.target);
+      if (dir.lengthSq() < 0.001) dir.set(0, 0.1, 1);
+      dir.normalize().multiplyScalar(distance);
+      cameraAnim = {
+        t: 0,
+        startPos: camera.position.clone(),
+        endPos: targetPos.clone().add(dir),
+        startTarget: controls.target.clone(),
+        endTarget: targetPos.clone()
+      };
+    }
+
+    // Viewport-Aware Cluster Framing: Fits all planets of a selected cluster comfortably inside vh & vw
+    function focusClusterFitViewport(groupId) {
+      const grp = state.groups.find((g) => g.id === groupId);
+      if (!grp) return;
+
+      const clusterPoints = [
+        ...state.friends.filter((f) => f.groupId === groupId).map((f) => f.pos),
+        ...state.starVertices.filter((sv) => sv.groupId === groupId).map((sv) => sv.pos)
+      ];
+
+      if (clusterPoints.length === 0) {
+        flyCameraTo(grp.center, 28);
+        return;
+      }
+
+      const box = new THREE.Box3();
+      clusterPoints.forEach((p) => box.expandByPoint(p));
+      // Generous padding around every planet, ring, avatar, and top cluster title so nothing is clipped
+      box.expandByScalar(4.8);
+
+      const center = new THREE.Vector3();
+      const size = new THREE.Vector3();
+      box.getCenter(center);
+      box.getSize(size);
+
+      // Account for HUD sidebars/header margins in effective viewport dimensions
+      const effectiveW = Math.max(320, window.innerWidth * 0.68);
+      const effectiveH = Math.max(320, window.innerHeight * 0.72);
+      const vFov = THREE.MathUtils.degToRad(camera.fov);
+      const aspect = effectiveW / effectiveH;
+      const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+
+      const distV = (size.y / 2) / Math.tan(vFov / 2);
+      const distH = (size.x / 2) / Math.tan(hFov / 2);
+      const fitDistance = Math.max(22, Math.min(58, Math.max(distV, distH) * 1.18 + size.z * 0.6));
+
+      cameraAnim = {
+        t: 0,
+        startPos: camera.position.clone(),
+        endPos: new THREE.Vector3(center.x, center.y, center.z + fitDistance),
+        startTarget: controls.target.clone(),
+        endTarget: center
+      };
+    }
+
+    function getGroupIconSVG(iconType) {
+      if (iconType === 'cap') {
+        return `<svg class="w-3.5 h-3.5 text-amber-300" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 14.18L5 13.36V17c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.64l-7 3.82z"/></svg>`;
+      }
+      if (iconType === 'mortarboard') {
+        return `<svg class="w-3.5 h-3.5 text-purple-300" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 12.5L4.5 10.75V16c0 2.21 3.36 4 7.5 4s7.5-1.79 7.5-4v-5.25L12 14.5z"/></svg>`;
+      }
+      return `<svg class="w-3.5 h-3.5 text-sky-300" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>`;
+    }
+
+    function renderGroupSidebar() {
+      const container = document.getElementById('group-list-container');
+      container.innerHTML = '';
+
+      state.groups.forEach((grp) => {
+        const isFocused = state.focusedGroupId === grp.id;
+        const row = document.createElement('div');
+        row.className = `tactile-item px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-2 cursor-pointer ${isFocused ? 'active-mode' : ''}`;
+        row.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full shrink-0" style="background:${grp.color}; box-shadow: 0 0 8px ${grp.color};"></span>
+            ${getGroupIconSVG(grp.icon)}
+            <span class="text-xs font-medium text-slate-100 truncate">${grp.name}</span>
+          </div>
+          <div class="cosmic-toggle ${grp.active ? 'on' : ''}" data-toggle-group="${grp.id}" title="Toggle ${grp.name} visibility">
+            <div class="cosmic-toggle-knob"></div>
+          </div>
+        `;
+
+        const toggleEl = row.querySelector('[data-toggle-group]');
+        toggleEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          grp.active = !grp.active;
+          if (!grp.active && state.focusedGroupId === grp.id) {
+            state.focusedGroupId = null;
+          }
+          renderGroupSidebar();
+          updateClusterVisibility();
+          showToast(`${grp.name} cluster ${grp.active ? 'activated' : 'dimmed'}`);
+        });
+
+        row.addEventListener('click', () => {
+          const wasFocused = state.focusedGroupId === grp.id && grp.active;
+          if (wasFocused) {
+            state.focusedGroupId = null;
+            renderGroupSidebar();
+            updateClusterVisibility();
+            flyCameraTo(new THREE.Vector3(0, 0.5, 0), 68);
+            showToast('Returned to full universe view ✦');
+          } else {
+            grp.active = true;
+            state.focusedGroupId = grp.id;
+            renderGroupSidebar();
+            updateClusterVisibility();
+            focusClusterFitViewport(grp.id);
+            showToast(`Focused on ${grp.name} cluster ✦`);
+          }
+        });
+
+        container.appendChild(row);
+      });
+    }
+
+    function updateClusterVisibility() {
+      const activeMap = new Map(state.groups.map((g) => [g.id, g.active]));
+      const focusedId = state.focusedGroupId;
+
+      // Softly fade deep background universe elements when a specific cluster is focused
+      const bgFade = focusedId ? 0.34 : 0.88;
+      milkyWayDome.material.transparent = true;
+      milkyWayDome.material.opacity = focusedId ? 0.38 : 1.0;
+      nebulaGroup.children.forEach((sprite) => {
+        sprite.material.opacity = focusedId ? 0.32 : 0.92;
+      });
+      distantStars.material.opacity = bgFade;
+      foregroundDust.material.opacity = focusedId ? 0.22 : 0.62;
+      spiralGalaxies.forEach((g) => {
+        g.points.material.opacity = focusedId ? 0.24 : 0.78;
+      });
+      terrestrialBodies.forEach((b) => {
+        b.mesh.material.transparent = Boolean(focusedId);
+        b.mesh.material.opacity = focusedId ? 0.32 : 1.0;
+      });
+
+      planetMeshMap.forEach((entry) => {
+        const isGroupOn = activeMap.get(entry.friend.groupId) !== false;
+        const isFocused = !focusedId || entry.friend.groupId === focusedId;
+        const isProminent = isGroupOn && isFocused;
+
+        // Keep selected cluster planets & avatars brightly lit; strongly dim & reduce light on non-selected clusters
+        entry.sphere.material.transparent = !isProminent;
+        entry.sphere.material.opacity = isProminent ? 1.0 : (focusedId ? 0.08 : 0.22);
+        entry.sphere.material.color.setHex(isProminent ? 0xffffff : (focusedId ? 0x28324a : 0x64748b));
+        entry.sphere.material.emissiveIntensity = isProminent ? (entry.sphere.userData.baseEmissiveIntensity || 0.0) : 0.0;
+        if (entry.cloudSphere) {
+          entry.cloudSphere.material.opacity = isProminent ? 0.88 : 0.03;
+          entry.cloudSphere.material.color.setHex(isProminent ? 0xffffff : 0x334155);
+        }
+        entry.avatarSprite.material.opacity = isProminent ? 1.0 : (focusedId ? 0.08 : 0.24);
+        entry.avatarSprite.material.color.setHex(isProminent ? 0xffffff : (focusedId ? 0x334155 : 0x94a3b8));
+        entry.auraSprite.material.opacity = isProminent ? 0.95 : 0.0;
+        entry.fresnelMat.uniforms.uIntensity.value = isProminent ? 1.42 : 0.02;
+        if (entry.ringMesh) {
+          entry.ringMesh.material.opacity = isProminent ? 0.94 : 0.02;
+        }
+        if (entry.moonPivot) {
+          entry.moonPivot.visible = isProminent;
+        }
+      });
+
+      starVertexMap.forEach((sprite) => {
+        const isGroupOn = activeMap.get(sprite.userData.sv.groupId) !== false;
+        const isFocused = !focusedId || sprite.userData.sv.groupId === focusedId;
+        const isProminent = isGroupOn && isFocused;
+        sprite.material.opacity = isProminent ? 0.98 : 0.03;
+      });
+
+      edgeObjects.forEach((edge) => {
+        const isGroupOn = activeMap.get(edge.groupId) !== false;
+        const isFocused = !focusedId || edge.groupId === focusedId;
+        const isProminent = isGroupOn && isFocused;
+        edge.line.material.opacity = isProminent ? 0.68 : 0.02;
+        edge.pulseMesh.visible = isProminent;
+      });
+    }
+
+    function selectFriend(friendId, shouldFly = true) {
+      const friend = state.friends.find((f) => f.id === friendId);
+      if (!friend) return;
+      state.selectedFriendId = friendId;
+
+      const card = document.getElementById('profile-popover-card');
+      card.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
+
+      document.getElementById('profile-avatar-img').src = friend.avatarUrl;
+      document.getElementById('profile-name').textContent = friend.name;
+      document.getElementById('profile-connection').lastElementChild.textContent = friend.connection;
+      document.getElementById('profile-orbital-path').textContent = friend.orbitalPath;
+      document.getElementById('profile-missions').textContent = friend.sharedMissions;
+      document.getElementById('profile-interests').textContent = friend.interests;
+
+      const statusEl = document.getElementById('profile-status-text');
+      const dotEl = document.getElementById('profile-online-dot');
+      statusEl.textContent = friend.status;
+      if (friend.status === 'Online') {
+        statusEl.className = 'text-emerald-300 font-semibold';
+        dotEl.className = 'absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-slate-950 shadow-[0_0_8px_#34d399]';
+      } else {
+        statusEl.className = 'text-slate-400 font-semibold';
+        dotEl.className = 'absolute bottom-0 right-0 w-3 h-3 rounded-full bg-slate-500 border-2 border-slate-950';
+      }
+      document.getElementById('profile-orbit-loc').textContent = friend.orbitLocation;
+
+      if (shouldFly) {
+        flyCameraTo(friend.pos, 22);
+      }
+    }
+
+    function projectToScreen(vec3) {
+      const v = vec3.clone().project(camera);
+      return {
+        x: (v.x * 0.5 + 0.5) * window.innerWidth,
+        y: (-v.y * 0.5 + 0.5) * window.innerHeight,
+        visible: v.z < 1
+      };
+    }
+
+    function updateProjectedOverlays() {
+      const labelsContainer = document.getElementById('cluster-labels-container');
+
+      state.groups.forEach((grp) => {
+        let el = document.getElementById(`cluster-label-${grp.id}`);
+        if (!el) {
+          el = document.createElement('div');
+          el.id = `cluster-label-${grp.id}`;
+          el.className = 'cluster-label-3d';
+          el.innerHTML = `
+            <div class="cluster-label-title" style="color:${grp.color}">${grp.clusterTitle || grp.name}</div>
+            <div class="cluster-label-sub">${grp.subLabel || ''}</div>
+          `;
+          labelsContainer.appendChild(el);
+        }
+
+        const groupNodes = [
+          ...state.friends.filter((f) => f.groupId === grp.id).map((f) => f.pos),
+          ...state.starVertices.filter((sv) => sv.groupId === grp.id).map((sv) => sv.pos)
+        ];
+
+        const anchor3D = grp.center.clone();
+        if (groupNodes.length > 0) {
+          let sumX = 0;
+          let sumZ = 0;
+          let maxY = -Infinity;
+          groupNodes.forEach((p) => {
+            sumX += p.x;
+            sumZ += p.z;
+            if (p.y > maxY) maxY = p.y;
+          });
+          anchor3D.set(sumX / groupNodes.length, maxY + 2.35, sumZ / groupNodes.length);
+        } else {
+          anchor3D.y += 2.6;
+        }
+
+        const proj = projectToScreen(anchor3D);
+        const isFocused = !state.focusedGroupId || state.focusedGroupId === grp.id;
+        if (!proj.visible || !grp.active) {
+          el.style.opacity = '0';
+        } else {
+          el.style.opacity = isFocused ? '0.96' : '0.08';
+          el.style.left = `${proj.x}px`;
+          el.style.top = `${proj.y}px`;
+        }
+      });
+
+      // Update Tether Line between Selected 3D Planet and Profile Popover Card
+      const tetherPath = document.getElementById('profile-tether-path');
+      const tetherDot = document.getElementById('profile-tether-dot');
+      const card = document.getElementById('profile-popover-card');
+
+      if (!state.selectedFriendId || card.classList.contains('opacity-0')) {
+        tetherPath.setAttribute('opacity', '0');
+        tetherDot.setAttribute('opacity', '0');
+        return;
+      }
+
+      const entry = planetMeshMap.get(state.selectedFriendId);
+      if (!entry) return;
+
+      const planetScreen = projectToScreen(entry.group.position);
+      if (!planetScreen.visible) {
+        tetherPath.setAttribute('opacity', '0');
+        tetherDot.setAttribute('opacity', '0');
+        return;
+      }
+
+      const cardRect = card.getBoundingClientRect();
+      const targetX = cardRect.left;
+      const targetY = cardRect.top + 42;
+      const midX = (planetScreen.x + targetX) * 0.5;
+
+      const d = `M ${planetScreen.x.toFixed(1)} ${planetScreen.y.toFixed(1)} Q ${midX.toFixed(1)} ${planetScreen.y.toFixed(1)}, ${targetX.toFixed(1)} ${targetY.toFixed(1)}`;
+      tetherPath.setAttribute('d', d);
+      tetherPath.setAttribute('opacity', '0.85');
+      tetherDot.setAttribute('cx', planetScreen.x.toFixed(1));
+      tetherDot.setAttribute('cy', planetScreen.y.toFixed(1));
+      tetherDot.setAttribute('opacity', '1');
+    }
+
+    // Raycasting for 3D Planet Hover & Click
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2();
+    let downPointer = { x: 0, y: 0 };
+
+    canvas.addEventListener('pointerdown', (e) => {
+      downPointer = { x: e.clientX, y: e.clientY };
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      pointerNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointerNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointerNDC, camera);
+
+      const targets = [];
+      planetMeshMap.forEach((entry) => {
+        targets.push(entry.sphere, entry.avatarSprite);
+      });
+
+      const hits = raycaster.intersectObjects(targets, false);
+      if (hits.length > 0) {
+        hoveredFriendId = hits[0].object.userData.friendId;
+        canvas.style.cursor = 'pointer';
+      } else {
+        hoveredFriendId = null;
+        if (!isDraggingCanvas) canvas.style.cursor = 'grab';
+      }
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      const dist = Math.hypot(e.clientX - downPointer.x, e.clientY - downPointer.y);
+      if (dist < 6 && hoveredFriendId) {
+        selectFriend(hoveredFriendId, true);
+      }
+    });
+
+    // 3D Tilt Effect on Spatial HUD Cards
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.setProperty('--sheen-x', `${((nx + 0.5) * 100).toFixed(1)}%`);
+        card.style.setProperty('--sheen-y', `${((ny + 0.5) * 100).toFixed(1)}%`);
+        card.style.transform = `perspective(900px) rotateX(${(-ny * 16).toFixed(2)}deg) rotateY(${(nx * 16).toFixed(2)}deg) translateZ(10px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+      });
+    });
+
+    // Modal & HUD Controls
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+    });
+
+    document.getElementById('btn-close-profile').addEventListener('click', () => {
+      const card = document.getElementById('profile-popover-card');
+      card.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
+      state.selectedFriendId = null;
+    });
+
+    document.getElementById('btn-menu').addEventListener('click', () => {
+      document.getElementById('left-groups-panel').classList.toggle('hidden');
+      document.getElementById('control-hub-panel').classList.toggle('hidden');
+    });
+
+    document.getElementById('btn-notifications').addEventListener('click', () => {
+      showToast('All 12 orbital friend beacons synchronized ✦');
+    });
+
+    document.getElementById('btn-my-orbit').addEventListener('click', () => {
+      selectFriend('maya', true);
+      showToast('Centered on Maya — Orbit Synchronized');
+    });
+
+    // Reset Camera View (Clears Cluster Focus & Restores Full Galaxy)
+    document.getElementById('btn-reset-view').addEventListener('click', () => {
+      state.focusedGroupId = null;
+      renderGroupSidebar();
+      updateClusterVisibility();
+      flyCameraTo(new THREE.Vector3(0, 0.5, 0), 68);
+      showToast('Full galaxy view restored');
+    });
+
+    // Control Hub: Search, Zoom, Pan, Export Wallpaper
+    document.getElementById('btn-hub-search').addEventListener('click', () => {
+      const drawer = document.getElementById('search-drawer');
+      drawer.classList.toggle('hidden');
+      if (!drawer.classList.contains('hidden')) {
+        document.getElementById('friend-search-input').focus();
+      }
+    });
+
+    document.getElementById('friend-search-input').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      const dropdown = document.getElementById('search-results-dropdown');
+      if (!q) {
+        dropdown.classList.add('hidden');
+        return;
+      }
+      const matches = state.friends.filter((f) => f.name.toLowerCase().includes(q));
+      dropdown.innerHTML = '';
+      if (matches.length === 0) {
+        dropdown.innerHTML = `<div class="px-2.5 py-1.5 text-[11px] text-slate-400">No star nodes found</div>`;
+      } else {
+        matches.forEach((f) => {
+          const item = document.createElement('button');
+          item.className = 'w-full text-left px-2.5 py-1.5 text-[11px] text-sky-100 hover:bg-sky-500/25 flex items-center justify-between cursor-pointer';
+          item.innerHTML = `<span>${f.name}</span><span class="text-[10px] text-sky-300 uppercase">${f.groupId}</span>`;
+          item.addEventListener('click', () => {
+            state.focusedGroupId = null;
+            renderGroupSidebar();
+            updateClusterVisibility();
+            selectFriend(f.id, true);
+            dropdown.classList.add('hidden');
+          });
+          dropdown.appendChild(item);
+        });
+      }
+      dropdown.classList.remove('hidden');
+    });
+
+    document.getElementById('btn-zoom-in').addEventListener('click', () => {
+      const offset = camera.position.clone().sub(controls.target);
+      offset.multiplyScalar(0.8);
+      if (offset.length() >= controls.minDistance) {
+        camera.position.copy(controls.target).add(offset);
+      }
+    });
+
+    document.getElementById('btn-zoom-out').addEventListener('click', () => {
+      const offset = camera.position.clone().sub(controls.target);
+      offset.multiplyScalar(1.25);
+      if (offset.length() <= controls.maxDistance) {
+        camera.position.copy(controls.target).add(offset);
+      }
+    });
+
+    document.getElementById('btn-hub-pan').addEventListener('click', (e) => {
+      state.panMode = !state.panMode;
+      const btn = e.currentTarget;
+      const badge = document.getElementById('nav-mode-badge');
+      if (state.panMode) {
+        btn.classList.add('active-mode');
+        badge.textContent = 'Pan Mode';
+        controls.mouseButtons.LEFT = THREE.MOUSE.PAN;
+        controls.touches.ONE = THREE.TOUCH.PAN;
+      } else {
+        btn.classList.remove('active-mode');
+        badge.textContent = 'Orbit Mode';
+        controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
+        controls.touches.ONE = THREE.TOUCH.ROTATE;
+      }
+    });
+
+    document.getElementById('btn-hub-export').addEventListener('click', () => {
+      document.body.classList.add('wallpaper-mode');
+      renderer.render(scene, camera);
+      setTimeout(() => {
+        try {
+          const dataURL = canvas.toDataURL('image/png');
+          const link = document.createElement('a');
+          link.download = `${state.galaxyTitle.toLowerCase().replace(/\s+/g, '_')}_wallpaper.png`;
+          link.href = dataURL;
+          link.click();
+          showToast('4K Galaxy Wallpaper exported ✦');
+        } catch (_) {
+          showToast('Snapshot captured');
+        }
+        document.body.classList.remove('wallpaper-mode');
+      }, 150);
+    });
+
+    // Add Friend Modal
+    document.getElementById('btn-open-add-friend').addEventListener('click', () => {
+      const select = document.getElementById('input-friend-group');
+      select.innerHTML = state.groups.map((g) => `<option value="${g.id}">${g.name}</option>`).join('');
+      openModal('modal-add-friend');
+    });
+
+    document.getElementById('form-add-friend').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('input-friend-name').value.trim();
+      const groupId = document.getElementById('input-friend-group').value;
+      const hasRings = document.getElementById('input-friend-rings').value === 'true';
+      const orbitalPath = document.getElementById('input-friend-path').value.trim() || 'Orbital Explorer';
+      const interests = document.getElementById('input-friend-interests').value.trim() || 'Deep Space, Exploration';
+      if (!name) return;
+
+      const grp = state.groups.find((g) => g.id === groupId) || state.groups[0];
+      const spawnPos = findSpaciousPosition(grp.center, 4.6, 8.2);
+      const id = `friend_${Date.now()}`;
+      const newFriend = {
+        id,
+        name,
+        groupId: grp.id,
+        connection: `Connected via ${grp.name.toLowerCase()}`,
+        orbitalPath,
+        sharedMissions: '1 Newly Launched Mission',
+        interests,
+        status: 'Online',
+        orbitLocation: 'Current Orbit: Earth',
+        hasRings,
+        ringColor: grp.color,
+        glowColor: grp.color,
+        styleIdx: state.friends.length,
+        pos: spawnPos,
+        avatarUrl: generateStylizedAvatarDataURL(name, grp.color, '#0f172a', state.friends.length + 1)
+      };
+
+      // Connect visibly to nearest node in the same group
+      const groupPeers = [
+        ...state.friends.filter((f) => f.groupId === grp.id),
+        ...state.starVertices.filter((sv) => sv.groupId === grp.id)
+      ];
+      state.friends.push(newFriend);
+      buildFriendNode(newFriend, state.friends.length - 1);
+
+      if (groupPeers.length > 0) {
+        groupPeers.sort((a, b) => a.pos.distanceTo(spawnPos) - b.pos.distanceTo(spawnPos));
+        state.edges.push([newFriend.id, groupPeers[0].id, grp.id]);
+        if (groupPeers[1]) {
+          state.edges.push([newFriend.id, groupPeers[1].id, grp.id]);
+        }
+      }
+
+      rebuildConstellationEdges();
+      spawnSupernovaBurst(spawnPos, grp.color);
+      state.userCount += 1;
+      document.getElementById('user-count-display').textContent = state.userCount.toLocaleString();
+
+      closeModal('modal-add-friend');
+      document.getElementById('input-friend-name').value = '';
+      selectFriend(id, true);
+      showToast(`${name} launched into ${grp.name} orbit ✦`);
+    });
+
+    // Add Group Modal
+    document.getElementById('btn-open-add-group').addEventListener('click', () => {
+      openModal('modal-add-group');
+    });
+
+    document.getElementById('form-add-group').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('input-group-name').value.trim();
+      const color = document.getElementById('input-group-color').value;
+      if (!name) return;
+
+      const id = `grp_${Date.now()}`;
+      const center = findSpaciousClusterCenter();
+      const newGroup = {
+        id,
+        name,
+        clusterTitle: `${name} Cluster`,
+        subLabel: 'Custom star system',
+        icon: 'pin',
+        color,
+        active: true,
+        center
+      };
+      state.groups.push(newGroup);
+
+      // Seed a central star vertex and starter planet visibly linked inside the new cluster
+      const svId = `sv_${Date.now()}`;
+      state.starVertices.push({ id: svId, groupId: id, pos: center.clone(), size: 1.35 });
+      buildStarVertex(state.starVertices[state.starVertices.length - 1]);
+
+      const starterPos = findSpaciousPosition(center, 4.4, 6.5);
+      const starterFriend = {
+        id: `f_init_${Date.now()}`,
+        name: `${name} Lead`,
+        groupId: id,
+        connection: `Connected via ${name.toLowerCase()}`,
+        orbitalPath: `${name} Sector`,
+        sharedMissions: 'Cluster Founding Node',
+        interests: 'Star Mapping, Constellation Building',
+        status: 'Online',
+        orbitLocation: 'Current Orbit: Deep Space',
+        hasRings: true,
+        ringColor: color,
+        glowColor: color,
+        styleIdx: state.friends.length,
+        pos: starterPos,
+        avatarUrl: generateStylizedAvatarDataURL(name, color, '#090d1e', state.friends.length + 3)
+      };
+      state.friends.push(starterFriend);
+      buildFriendNode(starterFriend, state.friends.length - 1);
+      state.edges.push([starterFriend.id, svId, id]);
+      rebuildConstellationEdges();
+      spawnSupernovaBurst(center, color);
+
+      state.focusedGroupId = id;
+      renderGroupSidebar();
+      updateClusterVisibility();
+      closeModal('modal-add-group');
+      document.getElementById('input-group-name').value = '';
+      focusClusterFitViewport(id);
+      showToast(`Created "${name}" constellation cluster ✦`);
+    });
+
+    // Rename Galaxy Modal
+    document.getElementById('btn-name-constellation').addEventListener('click', () => {
+      document.getElementById('input-galaxy-title').value = state.galaxyTitle;
+      openModal('modal-rename-galaxy');
+    });
+
+    document.getElementById('form-rename-galaxy').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('input-galaxy-title').value.trim();
+      if (!title) return;
+      state.galaxyTitle = title.toUpperCase();
+      document.getElementById('galaxy-main-title').textContent = state.galaxyTitle;
+      closeModal('modal-rename-galaxy');
+      showToast(`Constellation renamed to ${state.galaxyTitle}`);
+    });
+
+    const clock = new THREE.Clock();
+    let meteorTimer = 1.5;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = clock.getDelta();
+      const elapsed = clock.getElapsedTime();
+
+      // Periodic Background Shooting Stars
+      meteorTimer -= dt;
+      if (meteorTimer <= 0) {
+        spawnShootingStar();
+        meteorTimer = 3.2 + Math.random() * 4.5;
+      }
+
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const s = shootingStars[i];
+        s.pos.addScaledVector(s.dir, s.speed * dt);
+        s.life -= dt * 0.68;
+        if (s.life <= 0) {
+          deepCosmosGroup.remove(s.line, s.head);
+          shootingStars.splice(i, 1);
+          continue;
+        }
+        const tail = s.pos.clone().sub(s.dir.clone().multiplyScalar(s.length * s.life));
+        s.line.geometry.setFromPoints([tail, s.pos]);
+        s.line.material.opacity = s.life * 0.85;
+        s.head.position.copy(s.pos);
+        s.head.material.opacity = s.life;
+      }
+
+      milkyWayDome.rotation.y += dt * 0.0012;
+      accretionDisk.rotation.z -= dt * 0.09;
+
+      terrestrialBodies.forEach((b) => {
+        b.mesh.rotation.y += dt * b.rotSpeed;
+        b.group.position.y = b.basePos.y + Math.sin(elapsed * 0.08 + b.phase) * (b.driftRadius * 0.4);
+      });
+
+      asteroids.forEach((a) => {
+        a.orbitAngle += dt * a.orbitSpeed;
+        a.mesh.position.x = Math.cos(a.orbitAngle) * a.orbitDist;
+        a.mesh.rotation.x += dt * a.tumble.x;
+        a.mesh.rotation.y += dt * a.tumble.y;
+      });
+
+      // Slow Rhythmic Pulsar Beacons in Deep Space
+      pulsars.forEach((p) => {
+        const wave = 1.1 + Math.sin(elapsed * 0.55 + p.phase) * 0.22;
+        p.sprite.scale.set(wave, wave, 1);
+        p.sprite.material.opacity = 0.4 + Math.sin(elapsed * 0.55 + p.phase) * 0.2;
+      });
+
+      // Smooth Camera Fly-To Interpolation
+      if (cameraAnim) {
+        cameraAnim.t = Math.min(1, cameraAnim.t + dt * 1.9);
+        const ease = 1 - Math.pow(1 - cameraAnim.t, 3);
+        camera.position.lerpVectors(cameraAnim.startPos, cameraAnim.endPos, ease);
+        controls.target.lerpVectors(cameraAnim.startTarget, cameraAnim.endTarget, ease);
+        if (cameraAnim.t >= 1) cameraAnim = null;
+      }
+
+      controls.update();
+
+      // Subtle Nebula Cloud Drift (Slower & calmer)
+      nebulaGroup.children.forEach((sprite) => {
+        sprite.material.rotation = sprite.userData.baseRot + elapsed * sprite.userData.speed;
+      });
+      distantStars.rotation.y = elapsed * 0.0045;
+      foregroundDust.rotation.y = -elapsed * 0.008;
+
+      // Animate 3D Friend Planets, Cloud Layers, Rings & Moons (Photorealistic Planetary Rotation)
+      const camDir = new THREE.Vector3();
+      planetMeshMap.forEach((entry) => {
+        const isSelected = state.selectedFriendId === entry.id;
+        const isHovered = hoveredFriendId === entry.id;
+        entry.sphere.rotation.y += dt * 0.16;
+        if (entry.cloudSphere) {
+          entry.cloudSphere.rotation.y += dt * 0.24;
+        }
+        if (entry.ringMesh) {
+          entry.ringMesh.rotation.z += dt * 0.11;
+        }
+        if (entry.moonPivot) {
+          entry.moonPivot.rotation.y += dt * 0.78;
+        }
+
+        // Keep avatar medallion positioned toward the camera so it never clips into the planet at steep angles
+        camDir.subVectors(camera.position, entry.group.position).normalize();
+        const r = entry.avatarSprite.userData.baseRadius || 1.08;
+        entry.avatarSprite.position.copy(camDir.multiplyScalar(r * 1.18));
+
+        // Smooth scale & subtle Fresnel breathing glow (keep non-focused clusters dimmed)
+        const isClusterActive = state.groups.find((g) => g.id === entry.friend.groupId)?.active !== false;
+        const isClusterFocused = !state.focusedGroupId || entry.friend.groupId === state.focusedGroupId;
+        const isProminent = isClusterActive && isClusterFocused;
+
+        const targetScale = isSelected ? 1.07 : (isHovered && isProminent ? 1.03 : 1.0);
+        entry.group.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.1);
+        const shimmer = Math.sin(elapsed * 0.5 + entry.phase) * 0.03;
+        entry.fresnelMat.uniforms.uIntensity.value = isProminent
+          ? (isSelected ? 0.85 : (isHovered ? 0.72 : 0.55)) + shimmer
+          : 0.02;
+      });
+
+      // Slower, Gentler Twinkle on Constellation Star Vertices
+      starVertexMap.forEach((sprite) => {
+        const { baseScale, phase } = sprite.userData;
+        const pulse = 1 + Math.sin(elapsed * 0.6 + phase) * 0.05;
+        sprite.scale.set(baseScale * pulse, baseScale * pulse, 1);
+      });
+
+      // Animate Light Pulses along Constellation Filaments
+      edgeObjects.forEach((edge) => {
+        if (!edge.pulseMesh.visible) return;
+        const u = (elapsed * edge.speed + edge.offset) % 1;
+        const pt = edge.curve.getPointAt(u);
+        edge.pulseMesh.position.copy(pt);
+      });
+
+      // Update Supernova Spawn Particles
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const b = burstParticles[i];
+        b.life -= dt * 1.1;
+        if (b.life <= 0) {
+          universeGroup.remove(b.points);
+          burstParticles.splice(i, 1);
+          continue;
+        }
+        const posAttr = b.points.geometry.attributes.position;
+        for (let j = 0; j < b.velocities.length; j++) {
+          posAttr.setXYZ(
+            j,
+            posAttr.getX(j) + b.velocities[j].x * dt,
+            posAttr.getY(j) + b.velocities[j].y * dt,
+            posAttr.getZ(j) + b.velocities[j].z * dt
+          );
+        }
+        posAttr.needsUpdate = true;
+        b.points.material.opacity = b.life;
+      }
+
+      renderer.render(scene, camera);
+      updateProjectedOverlays();
+    }
+
+    // Handle Window Resize Responsively
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Boot UI & Animation Loop
+    renderGroupSidebar();
+    updateClusterVisibility();
+    selectFriend('maya', false);
+    animate();
+  </script>
+</body>
+</html>
